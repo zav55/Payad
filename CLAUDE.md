@@ -26,6 +26,18 @@ Read `HANDOFF.md` first, then `docs/level-1.md` and `docs/product.md`. Update `H
 - Sentry for errors
 - UI: dark purple theme, Inter, gradient buttons `--p:#7b5cf6`, `--p2:#22d3ee`. Urdu and English text; Urdu shown right-to-left where used.
 
+## Current phase: app and UI first, agents later
+
+Build every screen in `docs/app-spec.md` with the look in `docs/design.md` (stills in `docs/inspiration/`). Order:
+
+1. [ ] Design tokens, fonts, shared components from `docs/design.md`
+2. [ ] Navigation (floating pill + agent button + expanded menu + switcher)
+3. [ ] Screens with sample data: Splash → Sign in → Setup wizard → Home → Inbox → Draft → High-value review → Payments → Rule detail → New payment → Agent (UI only) → History → Recipients → Accounts → Settings → system screens
+4. [ ] Wire to Supabase (schema, RLS, auth with passkeys), replacing sample data
+5. [ ] Then the agents, one at a time, in this order: Scheduler → WhatsApp reminders → Intake agent → History agent (alert emails, statements, receipts) → AI calls → History assistant
+
+The detailed checklist below is the full Level 1 scope; follow the phase order above.
+
 ## Build order (Level 1)
 
 Tick these off here as they're done.

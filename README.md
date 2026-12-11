@@ -27,6 +27,8 @@ Business owners pay many people from many bank accounts: vendors, bills, rent, s
 
 ## Docs
 
+- [App spec](docs/app-spec.md): every screen, button and setting
+- [Design guide](docs/design.md): colours, type, motion, and the UI inspiration stills in `docs/inspiration/`
 - [Level 1 build plan](docs/level-1.md): what we build, client setup, accounts and keys, budget, timeline
 - [Product and workflows](docs/product.md): agents, workflows, data model
 - [Security](docs/security.md): rules and one-person-only access
