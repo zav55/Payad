@@ -34,6 +34,7 @@ Business owners pay many people from many bank accounts: vendors, bills, rent, s
 - [Market and competitors](docs/market.md): who else is close, pricing
 - [Visual explainer](docs/explainer.html): open in a browser
 - [Handoff](HANDOFF.md): current state and next steps for whoever picks this up
+- [CLAUDE.md](CLAUDE.md): build rules and build order for Claude Code
 
 ## First client
 
