@@ -13,7 +13,7 @@ function block(selectorStart: string): Record<string, string> {
 }
 
 const light = block(":root {");
-const dark = { ...light, ...block("@media (prefers-color-scheme: dark)") };
+const dark = { ...light, ...block(':root[data-theme="dark"]') };
 
 function lum(hex: string) {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));

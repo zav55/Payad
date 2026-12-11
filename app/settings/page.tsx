@@ -2,7 +2,7 @@
 
 import {
   Bell, Briefcase, Building2, CalendarClock, ChevronRight, Clock, CreditCard, Download, FileText, Fingerprint, HelpCircle, Info, KeyRound, Languages, ListChecks, Lock,
-  Mail, MessageCircle, Moon, Phone, PhoneCall, Plus, ShieldCheck, Smartphone, Snowflake, Trash2, User, UserPlus, Users, Wallet, Zap,
+  Mail, MessageCircle, Moon, SunMoon, Phone, PhoneCall, Plus, ShieldCheck, Smartphone, Snowflake, Trash2, User, UserPlus, Users, Wallet, Zap,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -23,6 +23,7 @@ import { addDays, fmtDate, fmtTime, rs } from "@/lib/format";
 import { describeSchedule } from "@/lib/schedule";
 import { FORWARD_ADDRESS, OWNER, PAYAD_CALLS, PAYAD_WHATSAPP, TODAY } from "@/lib/sample-data";
 import { useStore } from "@/lib/store";
+import { type Theme, useTheme } from "@/lib/theme";
 
 const THRESHOLDS = [25000, 50000, 75000, 100000, 200000, 500000];
 
@@ -37,6 +38,7 @@ export default function Settings() {
   const router = useRouter();
   const { state, actions, requestReauth, toast, recipient, account } = useStore();
   const s = state.settings;
+  const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState<string | null>(null);
   const [email, setEmail] = useState(s.email);
@@ -78,6 +80,21 @@ export default function Settings() {
         <Row icon={<Mail size={18} />} label="Email" value={s.email} chevron onClick={() => setSheet("email")} />
         <div id="businesses" />
         <Row icon={<Briefcase size={18} />} label="Businesses" value={`${state.businesses.filter((b) => b.kind === "business").length} + personal`} chevron onClick={() => setSheet("businesses")} />
+      </Group>
+
+      {/* Appearance: this device only */}
+      <Group title="Appearance" className="mt-6">
+        <div className="rounded-row bg-surface p-3">
+          <p className="mb-2 flex items-center gap-2 px-1 text-[15px]">
+            <SunMoon size={18} className="text-mute" /> Theme
+          </p>
+          <Segmented<Theme>
+            value={theme}
+            onChange={setTheme}
+            options={[{ value: "system", label: "Automatic" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }]}
+          />
+          <p className="mt-2 px-1 text-[13px] text-mute">Automatic follows your phone. This choice is saved on this phone only.</p>
+        </div>
       </Group>
 
       {/* Agent */}

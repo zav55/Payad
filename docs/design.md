@@ -1,6 +1,6 @@
 # Design guide
 
-Payad should feel like a premium iPhone app: calm, clear and smooth, in a white theme and a black theme that follow the phone's own setting. Take the **feel** of the inspiration videos, never copy their brands, logos, illustrations or names.
+Payad should feel like a premium iPhone app: calm, clear and smooth, in a white theme and a black theme. They follow the phone's setting unless the owner picks one in Settings. Take the **feel** of the inspiration videos, never copy their brands, logos, illustrations or names.
 
 Stills from each video are in `docs/inspiration/` (8 frames per video). Look at them before building a screen.
 
@@ -17,7 +17,7 @@ Stills from each video are in `docs/inspiration/` (8 frames per video). Look at 
 
 ## Colour (light and dark, from the videos only)
 
-Every colour comes from the reference videos: white and a warm off-white (inspiration 4, 5 and 6), black and dark greys (inspiration 1 and 2), and the blue, yellow, cream, pink and red of the cards in inspiration 5. No gradients, no purple. The app follows the phone's light or dark setting and has no switch of its own (Apple HIG, Dark Mode). Tokens live in `app/globals.css`; `tests/contrast.test.ts` checks that every text pair reaches 4.5:1 in both themes.
+Every colour comes from the reference videos: white and a warm off-white (inspiration 4, 5 and 6), black and dark greys (inspiration 1 and 2), and the blue, yellow, cream, pink and red of the cards in inspiration 5. No gradients, no purple. Settings, Appearance offers Automatic (follow the phone, the default), Light and Dark. The choice is saved on the device only. `lib/theme-script.ts` sets `data-theme` on `<html>` and the status bar colour before first paint, so there is no flash of the wrong theme; dark tokens live under `:root[data-theme="dark"]`. Tokens live in `app/globals.css`; `tests/contrast.test.ts` checks that every text pair reaches 4.5:1 in both themes.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Heights: 36px inline, 44px default, 52px for the main bottom action. Pills, full
 
 ## Libraries
 
-- Tailwind CSS with the tokens above as CSS variables; `dark:` follows the phone setting
+- Tailwind CSS with the tokens above as CSS variables; dark tokens switch on `data-theme`, so use the colour tokens rather than `dark:` classes
 - Framer Motion for springs and shared layouts
 - Lucide icons (thin, 1.75 stroke)
 - No UI kit that fights the custom look.

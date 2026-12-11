@@ -4,10 +4,11 @@
  * Design tokens. Colours come only from the reference videos (docs/inspiration):
  * white and warm off-white (inspiration 4, 5 and 6), black and the dark greys (inspiration 1 and 2),
  * blue #0C5AFC (inspiration 1) and #1877FC (inspiration 5), yellow #FCBA00, cream and pink (inspiration 5 cards).
- * Light and dark follow the phone's own setting. Contrast pairs are checked in tests/contrast.test.ts.
+ * Light and dark follow the phone's setting unless the owner picks one in Settings, Appearance.
+ * lib/theme.ts sets data-theme on <html> before first paint. Contrast pairs are checked in tests/contrast.test.ts.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: #f6f4f1;
   --surface: #ffffff;
@@ -31,6 +32,8 @@
   --ok: #16843d;
   --scrim: rgba(0, 0, 0, 0.32);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+  /* Selected pill in a segmented control. */
+  --thumb: #ffffff;
 
   /* Fixed colours from inspiration 5, the same in both themes. */
   --yellow: #fcba00;
@@ -51,33 +54,35 @@
   --font-urdu: "Noto Nastaliq Urdu", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #121212;
-    --surface-2: #1e1e1e;
-    --glass: rgba(30, 30, 30, 0.72);
-    --glass-line: rgba(255, 255, 255, 0.08);
-    --line: #2a2a2a;
-    --ink: #ffffff;
-    --mute: #9c9ca3;
-    --accent: #1877fc;
-    --inverse: #ffffff;
-    --on-inverse: #0a0a0a;
-    --hero: #121212;
-    --hero-2: #1e1e1e;
-    --warn: #fcba00;
-    --danger: #ff5a4f;
-    --ok: #32d26a;
-    --scrim: rgba(0, 0, 0, 0.6);
-    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #121212;
+  --surface-2: #1e1e1e;
+  --glass: rgba(30, 30, 30, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --line: #2a2a2a;
+  --ink: #ffffff;
+  --mute: #9c9ca3;
+  --accent: #1877fc;
+  --inverse: #ffffff;
+  --on-inverse: #0a0a0a;
+  --hero: #121212;
+  --hero-2: #1e1e1e;
+  --warn: #fcba00;
+  --danger: #ff5a4f;
+  --ok: #32d26a;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --thumb: #2a2a2a;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-thumb: var(--thumb);
   --color-glass: var(--glass);
   --color-line: var(--line);
   --color-ink: var(--ink);

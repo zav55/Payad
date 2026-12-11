@@ -65,10 +65,10 @@ export default function Splash() {
     <main className="relative mx-auto flex min-h-dvh max-w-[480px] flex-col overflow-hidden px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-[calc(16px+env(safe-area-inset-top))]">
       <div className="relative flex justify-end">
         <div className="flex rounded-full bg-ink/[0.06] p-[3px] text-[14px]" role="group" aria-label="Language">
-          <button onClick={() => actions.setLang("ur")} aria-pressed={ur} className={cx("h-9 rounded-full px-4 font-urdu text-[18px] leading-[1.9] transition-colors", ur ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:bg-line" : "text-mute")} lang="ur">
+          <button onClick={() => actions.setLang("ur")} aria-pressed={ur} className={cx("h-9 rounded-full px-4 font-urdu text-[18px] leading-[1.9] transition-colors", ur ? "bg-thumb text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)]" : "text-mute")} lang="ur">
             اردو
           </button>
-          <button onClick={() => actions.setLang("en")} aria-pressed={!ur} className={cx("h-9 rounded-full px-4 font-medium transition-colors", !ur ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:bg-line" : "text-mute")}>
+          <button onClick={() => actions.setLang("en")} aria-pressed={!ur} className={cx("h-9 rounded-full px-4 font-medium transition-colors", !ur ? "bg-thumb text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)]" : "text-mute")}>
             English
           </button>
         </div>

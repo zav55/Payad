@@ -26,7 +26,7 @@ Read this first, then `README.md` and `docs/`.
 - Logic with tests (`tests/`): Pakistani number grouping and amount in words EN/Urdu (`lib/format.ts`), PK IBAN check (`lib/iban.ts`), schedule dates (`lib/schedule.ts`), account auto-pick by tags (`lib/pick.ts`), high-value gate and 24h recipient lock (`lib/rules.ts`), CSV export (`lib/csv.ts`), agent preview parser (`lib/intake-preview.ts`).
 
 **Redesign (11 Dec 2026, second session):**
-- The purple and cyan gradient look is gone. Colours now come only from the inspiration videos: white and off-white, black and dark greys, blue `#0C5AFC` and `#1877FC`, yellow `#FCBA00`, cream, pink and red. Light and dark themes follow the phone setting; there is no in-app switch (Apple HIG).
+- The purple and cyan gradient look is gone. Colours now come only from the inspiration videos: white and off-white, black and dark greys, blue `#0C5AFC` and `#1877FC`, yellow `#FCBA00`, cream, pink and red. Light and dark themes follow the phone setting by default. Settings, Appearance has Automatic, Light and Dark, saved on the device only (`lib/theme.ts`, `lib/theme-script.ts`).
 - Sources used: Apple HIG through dickwu/apple-design-skill (type scale, 44px targets, grouped lists, no app appearance switch, glass only on the floating layer), Emil Kowalski's apple-design skill on ui-skills.com (springs without overshoot, 100ms press feedback, interruptible motion, blur with scale), pbakaus/impeccable (craft floor, no eyebrows above headings, no gradient text, motion timings; its detector reports no findings on `app` and `components`), ui-ux-pro-max (fintech guidance: trust blue, no AI purple gradients), and shadcn/Material button emphasis levels. Penpot, tldraw, Bootstrap, the System Design Primer and Awesome Design Tools had nothing this UI pass needed.
 - Fonts: Inter Variable with optical sizing for Latin, Noto Nastaliq Urdu for Urdu (Naskh removed).
 - Buttons: six variants with fixed roles (`components/ui/Button.tsx`, table in `docs/design.md`).
@@ -65,6 +65,6 @@ Read this first, then `README.md` and `docs/`.
 
 - Read the docs before changing anything.
 - Keep it simple. No features beyond `docs/level-1.md` without asking.
-- UI: white and black themes following the phone setting, colours only from the inspiration videos, no gradients. See `docs/design.md`.
+- UI: white and black themes (Automatic, Light or Dark in Settings), colours only from the inspiration videos, no gradients. See `docs/design.md`.
 - AI is Claude Haiku 4.5. Amounts and accounts never come from AI output.
 - Never store bank passwords, MPIN, OTP or card numbers.
