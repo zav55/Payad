@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* Design tokens from docs/design.md. Dark only for Level 1. */
+:root {
+  --bg: #0b0814;
+  --surface: #15101f;
+  --surface-2: #1e1730;
+  --glass: rgba(30, 23, 48, 0.6);
+  --line: #2a2240;
+  --ink: #f3f0ff;
+  --mute: #a39dc0;
+  --p: #7b5cf6;
+  --p2: #22d3ee;
+  --grad: linear-gradient(135deg, var(--p), var(--p2));
+  --warn: #f5b544;
+  --danger: #f25c7a;
+  --ok: #34d399;
+
+  --r-card: 24px;
+  --r-sheet: 28px;
+  --r-row: 16px;
+
+  --font-latin: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-p: var(--p);
+  --color-p2: var(--p2);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --radius-card: var(--r-card);
+  --radius-sheet: var(--r-sheet);
+  --radius-row: var(--r-row);
+  --font-sans: var(--font-latin);
+  --font-urdu: var(--font-urdu);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-latin);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* Urdu text: right-to-left, Naskh face, a little more line height. */
+[lang="ur"],
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 1.9;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bg-grad {
+  background-image: var(--grad);
+}
+
+.text-grad {
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient edge used on the Today card. */
+.grad-edge {
+  position: relative;
+  background: var(--surface);
+}
+.grad-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.pb-nav {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(123, 92, 246, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(123, 92, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(123, 92, 246, 0);
+  }
+}
+.pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--p2);
+  outline-offset: 2px;
+}

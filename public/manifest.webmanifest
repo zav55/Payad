@@ -1,0 +1,10 @@
+{
+  "name": "Payad",
+  "short_name": "Payad",
+  "description": "Remembers your payments, reminds you, keeps your history. Never sends money.",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#0B0814",
+  "theme_color": "#0B0814",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

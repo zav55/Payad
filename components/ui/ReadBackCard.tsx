@@ -1,0 +1,47 @@
+"use client";
+
+import { ShieldCheck } from "lucide-react";
+import { fmtTime, rs } from "@/lib/format";
+import { describeScheduleLong } from "@/lib/schedule";
+import { bankById, HIGH_VALUE } from "@/lib/sample-data";
+import type { Account, Recipient, Schedule } from "@/lib/types";
+import { Button } from "./Button";
+
+export interface Proposal {
+  recipient?: Recipient;
+  account?: Account;
+  amount: number;
+  schedule: Schedule;
+  reminderTime: string;
+  pickedNote?: string;
+}
+
+export function readBackSentence(p: Proposal): string {
+  const bank = bankById(p.account?.bankId);
+  const toBank = p.recipient?.bankId ? ` (${bankById(p.recipient.bankId)?.name})` : p.recipient?.biller ? ` (${p.recipient.biller})` : "";
+  return `${describeScheduleLong(p.schedule)}, ${rs(p.amount)} from ${bank?.name ?? "?"} ${p.account?.type === "business" ? "Business" : "Personal"} to ${p.recipient?.name ?? "?"}${toBank}. Reminder ${fmtTime(p.reminderTime)}.`;
+}
+
+/** Read-back card: nothing saves until the owner taps Save. */
+export function ReadBackCard({ p, onSave, onChange, saved }: { p: Proposal; onSave: () => void; onChange: () => void; saved?: boolean }) {
+  return (
+    <div className="grad-edge rounded-card p-4">
+      <p className="mb-1 flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-wide text-p2">
+        <ShieldCheck size={14} /> Check before saving
+      </p>
+      <p className="text-[16px] leading-relaxed">{readBackSentence(p)}</p>
+      {p.pickedNote && <p className="mt-2 text-[13px] text-mute">{p.pickedNote}</p>}
+      {p.amount > HIGH_VALUE && <p className="mt-2 text-[13px] text-warn">Over Rs 1 lakh: each time it&apos;s due, you&apos;ll review it in the app with your fingerprint.</p>}
+      {saved ? (
+        <p className="mt-4 rounded-full bg-ok/10 py-2.5 text-center text-[14px] font-medium text-ok">Saved ✓</p>
+      ) : (
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Button variant="secondary" onClick={onChange}>
+            Change
+          </Button>
+          <Button onClick={onSave}>Save</Button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -30,9 +30,25 @@ Read `HANDOFF.md` first, then `docs/level-1.md` and `docs/product.md`. Update `H
 
 Build every screen in `docs/app-spec.md` with the look in `docs/design.md` (stills in `docs/inspiration/`). Order:
 
-1. [ ] Design tokens, fonts, shared components from `docs/design.md`
-2. [ ] Navigation (floating pill + agent button + expanded menu + switcher)
-3. [ ] Screens with sample data: Splash → Sign in → Setup wizard → Home → Inbox → Draft → High-value review → Payments → Rule detail → New payment → Agent (UI only) → History → Recipients → Accounts → Settings → system screens
+1. [x] Design tokens, fonts, shared components from `docs/design.md`
+2. [x] Navigation (floating pill + agent button + expanded menu + switcher)
+3. [x] Screens with sample data:
+   - [x] Splash
+   - [x] Sign in
+   - [x] Setup wizard
+   - [x] Home
+   - [x] Inbox
+   - [x] Draft
+   - [x] High-value review
+   - [x] Payments
+   - [x] Rule detail
+   - [x] New payment
+   - [x] Agent (UI only)
+   - [x] History
+   - [x] Recipients
+   - [x] Accounts
+   - [x] Settings
+   - [x] System screens
 4. [ ] Wire to Supabase (schema, RLS, auth with passkeys), replacing sample data
 5. [ ] Then the agents, one at a time, in this order: Scheduler → WhatsApp reminders → Intake agent → History agent (alert emails, statements, receipts) → AI calls → History assistant
 
