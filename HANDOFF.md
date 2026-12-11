@@ -51,7 +51,7 @@ Read this first, then `README.md` and `docs/`.
 **Known gaps / not broken but worth knowing:**
 - Urdu: splash, nav, home and draft use `lib/i18n.ts`; the other screens are still English-only. Amount in words is shown in both.
 - No PWA service worker yet (manifest and icon only). Sentry not added yet.
-- All work is on branch `claude/app-ui-sample-data` (pushed). No pull request yet.
+- Work is on `claude/app-ui-sample-data` and pushed to `main` too. Pushing `main` deploys the live site.
 
 ## Domain decision
 
@@ -62,7 +62,7 @@ Read this first, then `README.md` and `docs/`.
 ## Next steps
 
 1. **Phase 4: wire to Supabase.** Schema is applied (see above). Next: run `supabase/tests/rls_check.sql`, then passkey auth, then replace `lib/store.tsx` actions one table at a time (accounts and recipients first).
-   Vercel: the connected Vercel account (team coffeekatee) shows no "payad" project yet; the user created one, possibly under another account.
+   Vercel: live at https://payad.vercel.app (team coffeekatee, project "payad", builds from `main`). `main` now holds the app (fast-forwarded from `claude/app-ui-sample-data`). `vercel.json` sets the framework to Next.js; without it the project, created when `main` had only docs, served every page as 404. The Vercel connector in Claude sessions cannot see or deploy this project; deploys happen by pushing to `main`. The site is public and shows sample data only.
    Then phase 5 agents in the order in `CLAUDE.md`.
 2. Start business registration/NTN and Meta business verification in parallel (slowest part).
 3. Confirm the client's exact bank list.
