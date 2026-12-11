@@ -10,8 +10,6 @@ declare
   org_a uuid; org_b uuid; acc_a uuid; ben_a uuid; rule_a uuid; task_a uuid;
   n integer; t text;
   report text := '';
-
-  procedure_ok boolean;
 begin
   insert into auth.users (id, aud, role, email) values
     (ua, 'authenticated', 'authenticated', ua || '@test.invalid'),
@@ -54,7 +52,6 @@ begin
   end;
 
   begin
-    update public.orgs set review_threshold = 100000 where id = org_a;
     update public.orgs set review_threshold = 50000 where id = org_a;
     update public.orgs set review_threshold = 100000 where id = org_a;
     report := report || 'FAIL review limit raised at once' || E'\n';
@@ -128,6 +125,26 @@ begin
   update public.rules set amount = 1 where id = rule_a;
   get diagnostics n = row_count;
   report := report || case when n = 0 then 'PASS accountant cannot edit' else 'FAIL accountant edited' end || E'\n';
+
+  -- ---------- signed out (anon key, no login)
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  set local role anon;
+  begin
+    select count(*) into n from public.tasks;
+    report := report || case when n = 0 then 'PASS signed-out visitor sees nothing' else 'FAIL anon reads tasks' end || E'\n';
+  exception when others then report := report || 'PASS signed-out visitor has no access to tables' || E'\n';
+  end;
+  begin
+    perform public.beneficiary_iban(ben_a);
+    report := report || 'FAIL anon read an IBAN' || E'\n';
+  exception when others then report := report || 'PASS signed-out visitor cannot read IBANs' || E'\n';
+  end;
+  begin
+    perform public.create_org('Anon org');
+    report := report || 'FAIL anon created an org' || E'\n';
+  exception when others then report := report || 'PASS signed-out visitor cannot create an org' || E'\n';
+  end;
 
   -- ---------- back to A: review, then draft
   reset role;
