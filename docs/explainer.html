@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer agent explainer</title>
+<meta name="claude:search" content="A visual explainer of a bank transfer agent app. Step through phone screens that show how the client tells the agent about a transfer, gets reminded on WhatsApp or by an AI call, reviews large amounts, and approves the payment in his own bank app. Includes a flow diagram, a map of the agents and the reasons behind the design. Dark purple theme, like a product walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0a1c;--panel:#17112b;--panel2:#211a3d;--ink:#f2efff;--mute:#aaa3c8;--line:#3b3259;--p:#7b5cf6;--p2:#22d3ee;--ok:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:600;background:linear-gradient(135deg,var(--p),var(--p2));color:#0e0a1c}
+.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel2);color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(1200px 500px at 80% 0%,#2a1d5c 0%,transparent 60%),var(--bg)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.hero .lead{margin-top:14px}
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+@media(max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.steps button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute)}
+.steps button[aria-current=true]{background:var(--p);border-color:var(--p);color:#fff}
+.stepnum{font-size:14px;color:var(--p2);font-weight:700}
+.walk h3{font-size:clamp(24px,3vw,32px);margin:6px 0 12px}
+.what{font-size:17px;max-width:58ch}
+.why{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:58ch}
+.why b{display:block;color:var(--p2);font-size:14px;margin-bottom:4px}
+.nav{display:flex;gap:10px;margin-top:22px}
+.phone{width:min(320px,100%);aspect-ratio:9/18.5;background:#05030b;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px #000,0 0 0 1px #2c2448 inset}
+.scr{height:100%;border-radius:34px;background:#120d24;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.bar{padding:14px 18px 12px;display:flex;align-items:center;gap:10px;background:#1b1436;border-bottom:1px solid #2b2350}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));flex:none}
+.bar b{font-size:15px}.bar small{display:block;color:var(--mute);font-size:12px}
+.body{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.me,.bot{max-width:86%;padding:10px 12px;border-radius:16px;line-height:1.4}
+.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:#251d45;border-bottom-left-radius:4px}
+.card{background:#1d1638;border:1px solid #352b62;border-radius:16px;padding:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #2b2350;font-size:13px}
+.row:last-of-type{border:0}.row span{color:var(--mute)}
+.pbtn{margin-top:10px;width:100%;border:0;border-radius:12px;padding:10px;font-weight:700;background:linear-gradient(135deg,var(--p),var(--p2));color:#0e0a1c;text-align:center}
+.qr{display:flex;gap:6px;margin-top:8px}.qr span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:#2b2350;font-weight:600;font-size:13px}
+.qr span:first-child{background:var(--p2);color:#0e0a1c}
+.big{font-size:30px;font-weight:800;text-align:center;margin-top:6px}
+.words{text-align:center;color:var(--mute);font-size:13px}
+.fp{width:64px;height:64px;margin:10px auto 0;border-radius:50%;border:2px solid var(--p2);display:grid;place-items:center}
+.otp{display:flex;gap:6px;justify-content:center;margin-top:10px}.otp i{width:30px;height:38px;border-radius:8px;background:#2b2350;display:grid;place-items:center;font-style:normal;font-weight:700}
+.warn{font-size:12px;color:#ffb4c8;background:#3a1630;border-radius:10px;padding:8px 10px}
+.okc{color:var(--p2);font-weight:700}
+.callring{width:80px;height:80px;border-radius:50%;margin:8px auto 4px;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 0 0 10px #7b5cf622,0 0 0 22px #7b5cf611}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <span class="tag">Client project · how it works</span>
+  <h1 style="margin-top:14px">The agent remembers. The bank sends.</h1>
+  <p class="lead">He tells the agent what to pay and when. The agent reminds him, checks with him and prepares everything. The money only moves when he approves inside his own bank app.</p>
+  <div class="walk">
+   <div>
+    <div class="steps" id="steps" role="tablist" aria-label="Walkthrough steps"></div>
+    <div id="stepText" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next step</button></div>
+    <p class="note" style="margin-top:14px">Sample names, banks and amounts.</p>
+   </div>
+   <div class="phone"><div class="scr" id="screen"></div></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.who{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.col h3{font-size:22px;margin-bottom:4px}
+.col .role{color:var(--mute);font-size:14px;margin-bottom:12px}
+.col ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.col.bank{border-color:var(--p2);box-shadow:0 0 0 1px var(--p2) inset}
+.col.agent{border-color:var(--p)}
+.never{margin-top:22px;font-size:18px;font-weight:600}
+.never span{color:var(--p2)}
+</style>
+<section class="band who">
+ <div class="wrap">
+  <h2>Three players, one rule: only the bank moves money</h2>
+  <p class="lead">Each one has a clear job. Nothing overlaps, so nothing can go wrong in between.</p>
+  <div class="cols">
+   <div class="col"><h3>The client</h3><p class="role">Decides and approves</p><ul><li>Tells the agent who, how much and when</li><li>Taps Save on every new rule or change</li><li>Answers Yes, Change or Skip</li><li>Reviews anything over Rs 100,000 with fingerprint or PIN</li><li>Gives the final OTP or biometric in his bank app</li></ul></div>
+   <div class="col agent"><h3>The agents</h3><p class="role">Remember, remind, prepare, record</p><ul><li>Turn his words into a saved rule</li><li>Remind him the day before and on the day</li><li>Call him if he doesn't reply in 30 minutes</li><li>Prepare the transfer for the bank</li><li>Check the receipt and keep the full history</li></ul></div>
+   <div class="col bank"><h3>His bank</h3><p class="role">The only place money moves</p><ul><li>Asks for his OTP, MPIN or biometric</li><li>Sends the money over Raast, IBFT or RTGS</li><li>Applies its own daily limits and fraud checks</li><li>Returns the reference number and status</li></ul></div>
+  </div>
+  <p class="never">The agent never sees his bank password, MPIN or OTP. <span>Not once.</span></p>
+ </div>
+</section>
+
+<style>
+.flow svg{display:block;width:100%;min-width:560px;max-width:820px;margin:24px auto 0}
+.flow text{font-family:Inter,system-ui,sans-serif}
+</style>
+<section class="band flow">
+ <div class="wrap">
+  <h2>Every path that isn't a clear yes ends with nothing sent</h2>
+  <p class="lead">From the saved rule to the logged transfer. A change always goes back for a fresh Save, and big amounts get an extra check.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 760 948" role="img" aria-label="Transfer flow from saved rule to logged transfer" font-size="13">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f6696"/></marker></defs>
+   <g fill="none" stroke="#6f6696" stroke-width="1.4">
+    <path d="M210 124V156" marker-end="url(#ar)"/><path d="M210 212V244" marker-end="url(#ar)"/><path d="M210 300V340" marker-end="url(#ar)"/>
+    <path d="M350 272H440" marker-end="url(#ar)"/><path d="M570 244V212" marker-end="url(#ar)"/><path d="M620 300V380H285" marker-end="url(#ar)"/>
+    <path d="M135 380H40V96H70" marker-end="url(#ar)"/><path d="M247.5 400H520V460" marker-end="url(#ar)"/>
+    <path d="M210 420V548" marker-end="url(#ar)"/><path d="M275 580H440" marker-end="url(#ar)"/><path d="M210 612V660" marker-end="url(#ar)"/>
+    <path d="M570 616V696H350" marker-end="url(#ar)"/><path d="M210 732V764" marker-end="url(#ar)"/><path d="M210 836V868" marker-end="url(#ar)"/>
+   </g>
+   <g fill="#17112b" stroke="#3b3259" stroke-width="1.4">
+    <rect x="70" y="68" width="280" height="56" rx="10"/><rect x="70" y="156" width="280" height="56" rx="10"/><rect x="70" y="244" width="280" height="56" rx="10"/>
+    <rect x="440" y="244" width="260" height="56" rx="10"/><rect x="440" y="156" width="260" height="56" rx="10"/>
+    <polygon points="135,380 210,340 285,380 210,420"/><rect x="440" y="460" width="260" height="56" rx="10"/>
+    <polygon points="145,580 210,548 275,580 210,612"/><rect x="440" y="544" width="260" height="72" rx="10" stroke="#7b5cf6"/>
+    <rect x="70" y="660" width="280" height="72" rx="10"/><rect x="70" y="868" width="280" height="56" rx="10"/>
+   </g>
+   <rect x="70" y="764" width="280" height="72" rx="10" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/>
+   <g fill="#f2efff" font-weight="600">
+    <text x="86" y="92">Client saves a rule</text><text x="86" y="180">Scheduler finds it due</text><text x="86" y="268">WhatsApp reminder</text>
+    <text x="456" y="268">AI voice call</text><text x="456" y="180">Marked missed</text><text x="456" y="484">Skipped</text>
+    <text x="456" y="568">High-value review in app</text><text x="86" y="684">Transfer prepared</text>
+    <text x="86" y="788">Client approves in his bank app</text><text x="86" y="892">Reconciled and logged</text>
+   </g>
+   <g fill="#f2efff" text-anchor="middle"><text x="210" y="384">Client's answer</text><text x="210" y="584" font-size="12.5">Over Rs 100,000?</text></g>
+   <g fill="#aaa3c8" font-size="11.5">
+    <text x="86" y="108">Read-back card, then a Save tap</text><text x="86" y="196">Heads-up message the day before</text><text x="86" y="284">Yes / Change / Skip buttons</text>
+    <text x="456" y="284">Reads amount, from and to</text><text x="456" y="196">Nothing sent, task stays open</text><text x="456" y="500">Reason logged, nothing sent</text>
+    <text x="456" y="584">Full details, amount in words</text><text x="456" y="600">Confirm with fingerprint or PIN</text>
+    <text x="86" y="700">Phase 1: send card with copy buttons</text><text x="86" y="716">Phase 2: sent to bank API as Inputter</text>
+    <text x="86" y="908">Receipt or bank status checked</text>
+    <text x="395" y="248" text-anchor="middle">no reply</text><text x="395" y="261" text-anchor="middle">in 30 min</text>
+    <text x="580" y="232">no answer, 2 tries</text><text x="630" y="344">answers</text><text x="88" y="372" text-anchor="middle">Change</text>
+    <text x="400" y="416" text-anchor="middle">Skip</text><text x="222" y="490">Yes</text><text x="357" y="572" text-anchor="middle">yes</text><text x="222" y="640">no</text>
+   </g>
+   <g fill="#f2efff" font-size="11.5"><text x="86" y="804">OTP, MPIN or biometric</text><text x="86" y="820">The only step that moves money</text></g>
+  </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+.agents{background:var(--panel)}
+.agents svg{display:block;width:100%;min-width:820px;margin-top:24px}
+.agents text{font-family:Inter,system-ui,sans-serif}
+</style>
+<section class="band agents">
+ <div class="wrap">
+  <h2>Six agents around one source of truth</h2>
+  <p class="lead">Purple boxes use AI, only for language: understanding him, talking to him and reading receipts. Grey boxes are plain code. Every amount, account and date comes from the saved rules in the middle, never from the AI.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 1010 540" role="img" aria-label="Map of the six agents, the database, his phone and his bank" font-size="13">
+   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f6696"/></marker></defs>
+   <rect x="16" y="30" width="150" height="480" rx="18" fill="#0e0a1c" stroke="#3b3259" stroke-width="1.4"/>
+   <text x="91" y="56" text-anchor="middle" fill="#aaa3c8" font-size="12.5" font-weight="600">His phone</text>
+   <g fill="#211a3d" stroke="#3b3259"><rect x="31" y="70" width="120" height="40" rx="10"/><rect x="31" y="250" width="120" height="40" rx="10"/><rect x="31" y="430" width="120" height="40" rx="10"/></g>
+   <g fill="#f2efff" text-anchor="middle" font-weight="600"><text x="91" y="95">App</text><text x="91" y="275">WhatsApp + calls</text><text x="91" y="455">App: history</text></g>
+   <g fill="none" stroke="#6f6696" stroke-width="1.4">
+    <path d="M151 90H230" marker-end="url(#ar2)" marker-start="url(#ar2)"/><path d="M151 270H230" marker-end="url(#ar2)" marker-start="url(#ar2)"/><path d="M151 450H230" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
+    <path d="M440 90H470V250H500" marker-end="url(#ar2)"/><path d="M440 270H500" marker-end="url(#ar2)" marker-start="url(#ar2)"/><path d="M500 290H470V450H440" marker-end="url(#ar2)"/>
+    <path d="M605 130V220" marker-end="url(#ar2)"/><path d="M710 270H780" marker-end="url(#ar2)"/><path d="M885 310V410" marker-end="url(#ar2)"/>
+    <path d="M780 450H710" marker-end="url(#ar2)"/><path d="M605 410V320" marker-end="url(#ar2)"/>
+   </g>
+   <g stroke-width="1.6">
+    <rect x="230" y="50" width="210" height="80" rx="12" fill="#7b5cf61f" stroke="#7b5cf6"/>
+    <rect x="230" y="230" width="210" height="80" rx="12" fill="#7b5cf61f" stroke="#7b5cf6"/>
+    <rect x="230" y="410" width="210" height="80" rx="12" fill="#7b5cf61f" stroke="#7b5cf6"/>
+    <rect x="500" y="50" width="210" height="80" rx="12" fill="#17112b" stroke="#6f6696"/>
+    <rect x="500" y="410" width="210" height="80" rx="12" fill="#7b5cf61f" stroke="#7b5cf6"/>
+    <rect x="780" y="230" width="210" height="80" rx="12" fill="#17112b" stroke="#6f6696"/>
+    <rect x="500" y="220" width="210" height="100" rx="12" fill="#211a3d" stroke="#f2efff" stroke-width="2"/>
+    <rect x="780" y="410" width="210" height="80" rx="12" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/>
+   </g>
+   <g fill="#f2efff" font-weight="700">
+    <text x="244" y="76">Intake agent</text><text x="244" y="256">Confirmation agent</text><text x="244" y="436">History assistant</text>
+    <text x="514" y="76">Scheduler</text><text x="514" y="436">Reconciliation agent</text><text x="794" y="256">Execution adapter</text>
+    <text x="514" y="248">Saved rules and history</text><text x="794" y="436">His bank</text>
+   </g>
+   <g font-size="11" font-weight="700" text-anchor="end"><text x="428" y="76" fill="#b9a6ff">AI</text><text x="428" y="256" fill="#b9a6ff">AI</text><text x="428" y="436" fill="#b9a6ff">AI</text><text x="698" y="436" fill="#b9a6ff">AI</text><text x="698" y="76" fill="#aaa3c8">No AI</text><text x="978" y="256" fill="#aaa3c8">No AI</text></g>
+   <g fill="#aaa3c8" font-size="11.5">
+    <text x="244" y="96">Understands Urdu and English</text><text x="244" y="113">Builds the rule, waits for Save</text>
+    <text x="244" y="276">WhatsApp buttons + voice call</text><text x="244" y="293">A yes only moves the task on</text>
+    <text x="244" y="456">Answers from the log</text><text x="244" y="473">Read-only</text>
+    <text x="514" y="96">Checks every 15 minutes</text><text x="514" y="113">Creates due tasks</text>
+    <text x="514" y="456">Reads receipt or bank status</text><text x="514" y="473">Flags any mismatch</text>
+    <text x="794" y="276">Phase 1: send card</text><text x="794" y="293">Phase 2: submits to bank API</text>
+    <text x="514" y="268">Beneficiaries, rules, tasks,</text><text x="514" y="285">transcripts, receipts,</text><text x="514" y="302">add-only audit log</text>
+   </g>
+   <g fill="#f2efff" font-size="11.5"><text x="794" y="456">He approves: OTP or biometric</text><text x="794" y="473">Only place money moves</text></g>
+   <g fill="#aaa3c8" font-size="11"><text x="745" y="262" text-anchor="middle">task</text><text x="895" y="364">prepared</text><text x="895" y="378">transfer</text><text x="745" y="442" text-anchor="middle">status</text></g>
+  </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+.whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:720px){.whys{grid-template-columns:minmax(0,1fr)}}
+.w{border-top:2px solid var(--p);padding-top:16px}
+.w h3{font-size:21px;margin-bottom:8px}
+.w p{color:var(--mute)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Why it's built this way</h2>
+  <div class="whys" id="whys"></div>
+ </div>
+</section>
+
+<style>
+.ph{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pcol{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pcol h3{font-size:22px}.pcol .note{margin:4px 0 14px}
+.pcol ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.pcol li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.pcol li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-weight:700;font-size:14px}
+.pcol li.money::before{background:var(--p2);color:#0e0a1c}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.facts div b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.facts div span{color:var(--mute);font-size:14px}
+</style>
+<section class="band ph">
+ <div class="wrap">
+  <h2>Two ways the money leaves</h2>
+  <p class="lead">Phase 1 works with every bank from day one. Phase 2 comes later and only for company accounts, once the bank switches on API access.</p>
+  <div class="two">
+   <div class="pcol"><h3>Phase 1: any bank, any account</h3><p class="note">Personal accounts always stay here</p><ol>
+    <li>He says yes on WhatsApp or on the call</li>
+    <li>The app shows a send card: bank, payee and amount, with copy buttons</li>
+    <li>He opens his bank app. The payee is already saved there, so he types the amount</li>
+    <li class="money">He confirms with OTP or biometric. The bank sends the money</li>
+    <li>He taps Sent and adds the receipt. The agent checks it and logs it</li></ol></div>
+   <div class="pcol"><h3>Phase 2: company accounts, connected bank</h3><p class="note">For example JS Connect, Bank Alfalah or aik Connect</p><ol>
+    <li>He says yes on WhatsApp or on the call</li>
+    <li>The agent submits the transfer to the bank as the Inputter</li>
+    <li>The bank shows it to him as pending approval</li>
+    <li class="money">He approves in the bank app with OTP or biometric. The bank sends the money</li>
+    <li>The agent reads the status from the bank and logs it</li></ol></div>
+  </div>
+  <div class="facts">
+   <div><b>~4 weeks</b><span>to build Phase 1</span></div>
+   <div><b>~$63/month</b><span>to run, at about 30 transfers</span></div>
+   <div><b>Rs 100,000</b><span>above this, the app review is required</span></div>
+   <div><b>0</b><span>passwords or OTPs the agent ever holds</span></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const S=[
+ {n:'Tell the agent',h:'He tells the agent, in his own words',
+  w:'He types or speaks in Urdu or English. The intake agent turns it into a rule and shows a read-back card. Nothing is saved until he taps Save.',
+  y:'The agent only picks from recipients he saved himself, and picks the right account: business and recurring from the company account, friends and family from personal.',
+  s:`<div class="bar"><div class="av"></div><div><b>Transfer Agent</b><small>App</small></div></div><div class="body">
+   <div class="me">Har mahine 5 tareekh ko 2 lakh Meezan se Ali ke HBL mein bhej dena</div>
+   <div class="bot">Ye rule save karun?</div>
+   <div class="card"><div class="row"><span>Amount</span>Rs 200,000</div><div class="row"><span>From</span>Meezan · company</div><div class="row"><span>To</span>Ali Raza · HBL ••4821</div><div class="row"><span>When</span>Every month, 5th</div><div class="row"><span>Reminder</span>10:00 am</div><div class="pbtn">Save rule</div></div></div>`},
+ {n:'Day before',h:'A heads-up the day before',
+  w:'The scheduler checks every 15 minutes. When a rule is due tomorrow, it sends a short WhatsApp message.',
+  y:'No surprises. He has a day to top up the balance or change his mind.',
+  s:`<div class="bar"><div class="av"></div><div><b>Transfer Agent</b><small>WhatsApp · 4 Jan, 6:00 pm</small></div></div><div class="body">
+   <div class="bot">Kal ki transfer:<br><b>Rs 200,000</b><br>Meezan se Ali Raza (HBL)<br>Subah 10 baje confirm karenge.</div></div>`},
+ {n:'Reminder',h:'On the day, one tap to answer',
+  w:'At his chosen time, the WhatsApp reminder arrives with three buttons: Yes, Change or Skip.',
+  y:'Answering is one tap, but a yes doesn\'t move money. It only moves the task to the next step. Change sends him back to the app for a fresh Save.',
+  s:`<div class="bar"><div class="av"></div><div><b>Transfer Agent</b><small>WhatsApp · 5 Jan, 10:00 am</small></div></div><div class="body">
+   <div class="bot">Assalam o alaikum sir. Aaj ki transfer:<br><b>Rs 200,000</b> Meezan se Ali Raza (HBL)<div class="qr"><span>Yes</span><span>Change</span><span>Skip</span></div></div></div>`},
+ {n:'No reply? A call',h:'No reply in 30 minutes, the agent calls',
+  w:'The voice agent calls, reads the amount, the account and the recipient, and asks yes, change or skip. The call is recorded and transcribed into the history.',
+  y:'Voices can be cloned, so a yes on a call never approves money. The voice agent also can\'t change an amount or a recipient. If he doesn\'t pick up twice, the task is marked missed and nothing is sent.',
+  s:`<div class="body" style="text-align:center"><div class="callring"></div><b style="font-size:17px">Transfer Agent</b><small style="color:var(--mute)">Call · 0:38</small>
+   <div class="bot" style="text-align:left;margin-top:8px">Sir, aaj 5 tareekh hai. Rs 2 lakh Meezan se Ali Raza ke HBL account mein. Proceed karun?</div>
+   <div class="me" style="text-align:left">Haan, kar do.</div>
+   <div class="bot" style="text-align:left">Theek hai. Amount 1 lakh se zyada hai, app mein review kar lein.</div></div>`},
+ {n:'Over Rs 100,000',h:'Big amounts get a careful check',
+  w:'Above Rs 100,000, he must open the app and look at the full details, with the amount written in words. He confirms with his fingerprint, face or app PIN.',
+  y:'This is the extra safety he asked for. If the recipient was added in the last 7 days, a red warning shows first.',
+  s:`<div class="bar"><div class="av"></div><div><b>High-value review</b><small>App</small></div></div><div class="body">
+   <div class="big">Rs 200,000</div><div class="words">Two lakh rupees only</div>
+   <div class="card"><div class="row"><span>To</span>Ali Raza</div><div class="row"><span>Bank</span>HBL ••4821</div><div class="row"><span>From</span>Meezan · company</div><div class="row"><span>Recipient added</span>8 months ago</div></div>
+   <div class="fp"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"><path d="M12 4a7 7 0 0 0-7 7v3M19 11a7 7 0 0 0-7-7M9 20c1-2 1-5 1-9a2 2 0 0 1 4 0c0 3 0 6-1 9M16 19c.6-2 1-4.5 1-8M7 18c.5-1.5.7-3.5.7-6"/></svg></div>
+   <div class="words">Touch to confirm</div></div>`},
+ {n:'Approve in bank',h:'He approves inside his own bank',
+  w:'Phase 1: he opens his bank app, the payee is already saved, he enters the amount and the OTP. Phase 2: the transfer is already waiting in his bank app, and he just approves it.',
+  y:'This is the only step that moves money. The bank\'s own fraud checks and daily limits stay in place, and the agent never touches his OTP or password.',
+  s:`<div class="bar" style="background:#0f2a33;border-color:#16424f"><div class="av" style="background:#22d3ee"></div><div><b>His bank app</b><small>Pending approval</small></div></div><div class="body">
+   <div class="card" style="border-color:#16424f;background:#0f1f29"><div class="row"><span>Pay to</span>Ali Raza · HBL</div><div class="row"><span>Amount</span>Rs 200,000</div><div class="row"><span>From</span>Company account</div><div class="row"><span>Via</span>Raast</div></div>
+   <div class="words" style="margin-top:6px">Enter the OTP sent to your phone</div>
+   <div class="otp"><i>4</i><i>8</i><i>1</i><i>9</i><i></i><i></i></div>
+   <div class="pbtn" style="background:#22d3ee">Approve</div></div>`},
+ {n:'Done and logged',h:'Checked, confirmed, kept forever',
+  w:'The reconciliation agent reads the receipt or the bank status and matches the amount, the recipient and the reference number. He gets a short confirmation.',
+  y:'Every transfer, call transcript and change is in the history. He can ask the agent things like "Ali ko 2026 mein kitna bheja?"',
+  s:`<div class="bar"><div class="av"></div><div><b>History</b><small>App</small></div></div><div class="body">
+   <div class="bot"><span class="okc">Done</span> · Rs 200,000 to Ali Raza<br>Ref 004781 · matched</div>
+   <div class="card"><div class="row"><span>5 Jan · Ali Raza</span>Rs 200,000</div><div class="row"><span>3 Jan · Electricity bill</span>Rs 18,450</div><div class="row"><span>1 Jan · Own account</span>Rs 500,000</div><div class="row"><span>28 Dec · Vendor</span>Rs 75,000</div><div class="row"><span>20 Dec · Subscription</span>Rs 4,999</div></div>
+   <div class="me">Ali ko 2026 mein kitna bheja?</div><div class="bot">Rs 2,400,000 in 12 transfers.</div></div>`}
+];
+const st=document.getElementById('steps'),tx=document.getElementById('stepText'),sc=document.getElementById('screen'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+let i=0;
+st.innerHTML=S.map((x,k)=>`<button role="tab" id="st${k}" data-k="${k}">${k+1}. ${x.n}</button>`).join('');
+function show(k){i=(k+S.length)%S.length;const x=S[i];
+ st.querySelectorAll('button').forEach((b,k2)=>b.setAttribute('aria-current',k2===i));
+ tx.innerHTML=`<div class="stepnum">Step ${i+1} of ${S.length}</div><h3>${x.h}</h3><p class="what">${x.w}</p><div class="why"><b>Why</b>${x.y}</div>`;
+ sc.innerHTML=x.s;nx.textContent=i===S.length-1?'Start again':'Next step';pv.disabled=i===0;pv.style.opacity=i===0?.5:1}
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});
+pv.addEventListener('click',()=>{if(i>0)show(i-1)});nx.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
+show(0);
+const W=[
+ ['The bank does the final approval','Money only leaves after his OTP, MPIN or biometric inside the bank. Even if someone broke into our app, they couldn\'t send a single rupee.'],
+ ['A voice yes never approves money','AI voice cloning is cheap now. So the call only moves the task forward, and amounts over Rs 100,000 need his fingerprint or PIN in the app.'],
+ ['AI handles words, not numbers','The AI understands him and talks to him. Every amount, account and date comes from the rule he saved, so a misheard word can\'t change a payment.'],
+ ['Every step is written down','Rules, changes, calls, receipts and bank references go into an add-only log. If there\'s ever a dispute, the full record is there.']
+];
+document.getElementById('whys').innerHTML=W.map(x=>`<div class="w"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
