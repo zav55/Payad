@@ -36,12 +36,12 @@ Read this first, then `README.md` and `docs/`.
 
 **Computers and laptops (12 Dec 2026):** at 1024px and wider the app shows a left sidebar instead of the floating pill, widens list screens to 760px and opens sheets as centred dialogs. Phones are unchanged. See "Layout on computers" in `docs/design.md`.
 
-**Supabase (12 Dec 2026):** project "payad.io" in Mumbai (`ap-south-1`), ref `gmxbwirubjsgghlsgvhh`, free plan. The first migration `supabase/migrations/20261211200000_init.sql` is applied: all tables from `docs/product.md` with `org_id` and RLS (members read, owners write, accountant view-only), audit rows written by triggers on every table, audit log add-only (update/delete blocked), IBANs encrypted with a Vault key (`set_iban` in, `beneficiary_iban()` out), task amounts copied from the saved rule, and a guard so a task over the review limit (never above Rs 100,000) cannot reach draft without a signed-in owner's review. `pg_cron` is on. `supabase/tests/rls_check.sql` was run on 12 Dec 2026: **30 of 30 checks pass** (other business cannot read or write, accountant view-only, signed-out visitor sees nothing, IBAN encrypted and never in the audit log, Rs 100,000 gate, webhook cannot review, audit log add-only). All test rows roll back. Migration `20261212000000_fk_indexes.sql` adds the indexes the performance advisor asked for. The security advisor flags `create_org` and `beneficiary_iban` as callable by signed-in users: intended, both check the caller. The app still uses sample data. The old Tokyo project was deleted. `.env.example` still lists `IBAN_ENCRYPTION_KEY`; it is no longer needed (the key lives in Vault).
+**Supabase (12 Dec 2026):** project "payad.io" in Mumbai (`ap-south-1`), ref `gmxbwirubjsgghlsgvhh`, free plan. The first migration `supabase/migrations/20261211200000_init.sql` is applied: all tables from `docs/product.md` with `org_id` and RLS (members read, owners write, accountant view-only), audit rows written by triggers on every table, audit log add-only (update/delete blocked), IBANs encrypted with a Vault key (`set_iban` in, `beneficiary_iban()` out), task amounts copied from the saved rule, and a guard so a task over the review limit (never above Rs 100,000) cannot reach draft without a signed-in owner's review. `pg_cron` is on. `supabase/tests/rls_check.sql` was run on 12 Dec 2026: **30 of 30 checks pass** (other business cannot read or write, accountant view-only, signed-out visitor sees nothing, IBAN encrypted and never in the audit log, Rs 100,000 gate, webhook cannot review, audit log add-only). All test rows roll back. Migration `20261212000000_fk_indexes.sql` adds the indexes the performance advisor asked for. The security advisor flags `create_org` and `beneficiary_iban` as callable by signed-in users: intended, both check the caller. The app still uses sample data. The old Tokyo project was deleted. `IBAN_ENCRYPTION_KEY` was removed from `.env.example`; the key lives in Vault.
 
-**Mismatch to fix:** Settings offers raising the high-value limit to Rs 2 lakh and 5 lakh. The database refuses anything above Rs 100,000 (non-negotiable 4), so those options should go.
+**Fixed 12 Dec 2026:** Settings no longer offers a high-value limit above Rs 100,000 (the database refuses it, non-negotiable 4).
 
 **Simulated for now (replace in phase 4/5):**
-- Fingerprint/PIN sheet (`ReauthSheet`) always succeeds after a tap; phase 4 calls WebAuthn passkeys. Sign-in code, passkey, authenticator QR are UI only.
+- In demo mode (sample data) the fingerprint sheet still always succeeds; signed in, it uses the real passkey.
 - The Agent screen uses `lib/intake-preview.ts`, a small local parser that only matches saved recipients and accounts. It stands in for the Claude intake agent; the read-back card + Save flow is the real shape. Hold-to-talk mic is visual only.
 - Setup: Gmail forwarding code "arrives" after a few seconds, WhatsApp connect, statement upload and receipt upload just record the file name; nothing is parsed.
 - History "Ask" uses canned answers from sample rows. Plan/invoices, test call, export-all and delete-account show the screens but do nothing real.
@@ -53,6 +53,16 @@ Read this first, then `README.md` and `docs/`.
 - No PWA service worker yet (manifest and icon only). Sentry not added yet.
 - Work is on `claude/app-ui-sample-data` and pushed to `main` too. Pushing `main` deploys the live site.
 
+**Sign-in (12 Dec 2026):** real Supabase Auth, built but **waiting on dashboard settings** (below).
+- `lib/supabase.ts`: one browser client (publishable key, public by design) and `plainError()` for plain-word errors. `lib/auth.tsx`: `AuthProvider` with status `loading | out | demo | in`, `needsTotp`, `logSignIn()` (adds a `sign_in` audit row per business).
+- App screens need a signed-in owner; signed-out visitors go to `/sign-in`. "Look around with sample data" there turns on demo mode (`payad.demo` in localStorage) so the public site still shows the sample app. Settings has Sign out / Leave sample data.
+- Flow: invite email link → create passkey → authenticator app (skippable) → `/setup`, which calls `create_org` with the business name. After that: "Sign in with passkey". Lost phone: email code (or link) → authenticator code → new passkey. A session from an email code with an authenticator set up must pass the authenticator code before app screens open (`needsTotp`).
+- `ReauthSheet` asks for the passkey again (and checks it is the same person, else signs out), with the authenticator code as fallback. In demo mode it is still simulated.
+- Settings: real passkey list (add on this device, remove with re-auth, can't remove the last one) and real authenticator setup (moving to a new phone removes the old one).
+- Deviation from "phone invite only": no SMS provider (Twilio) yet, so invites and recovery codes go by email. Switch to phone when Twilio is set up.
+- Not done yet: the app's data is still sample data even when signed in; the database does not yet require a recent re-auth for `reviewed_at`.
+- **Dashboard settings to make (Supabase → Authentication):** Passkeys: on, RP ID `payad.vercel.app`, origin `https://payad.vercel.app` (add `http://localhost:3000` for local work). Sign In / Providers: turn off "Allow new users to sign up". URL Configuration: Site URL `https://payad.vercel.app/sign-in`, redirect URLs `https://payad.vercel.app/**`. Email template "Magic Link": add `{{ .Token }}` so the 6-digit code shows. Then Users → Invite user with the owner's email. Checked 12 Dec 2026 via the public settings endpoint: passkeys off, sign-ups on.
+
 ## Domain decision
 
 - Build now on the free Vercel URL (`*.vercel.app`). Buy payad.io later, once Payad makes money.
@@ -61,7 +71,7 @@ Read this first, then `README.md` and `docs/`.
 
 ## Next steps
 
-1. **Phase 4: wire to Supabase.** Schema is applied (see above). Next: passkey auth (Supabase Auth, phone invite only, TOTP backup), then replace `lib/store.tsx` actions one table at a time (accounts and recipients first).
+1. **Phase 4: wire to Supabase.** Schema is applied (see above). Sign-in is built (see above; make the dashboard settings, then invite the owner and test on a real phone). Next: replace `lib/store.tsx` actions one table at a time (accounts and recipients first).
    Vercel: live at https://payad.vercel.app (team coffeekatee, project "payad", builds from `main`). `main` now holds the app (fast-forwarded from `claude/app-ui-sample-data`). `vercel.json` sets the framework to Next.js; without it the project, created when `main` had only docs, served every page as 404. The Vercel connector in Claude sessions cannot see or deploy this project; deploys happen by pushing to `main`. The site is public and shows sample data only.
    Then phase 5 agents in the order in `CLAUDE.md`.
 2. Start business registration/NTN and Meta business verification in parallel (slowest part).

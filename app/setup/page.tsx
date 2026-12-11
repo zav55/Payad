@@ -16,7 +16,9 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Sheet } from "@/components/ui/Sheet";
 import { SuccessScreen } from "@/components/ui/SuccessScreen";
 import { bankById, BUSINESSES, CATEGORY_LABEL, FORWARD_ADDRESS, OWNER, PAYAD_CALLS, PAYAD_WHATSAPP } from "@/lib/sample-data";
+import { logSignIn, useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
+import { supabase } from "@/lib/supabase";
 import { downloadVcard } from "@/lib/vcard";
 
 const TITLES = [
@@ -63,13 +65,14 @@ const EMAIL_STEPS: Record<string, string> = {
 export default function Setup() {
   const router = useRouter();
   const reduce = useReducedMotion();
-  const { state, actions } = useStore();
+  const { state, actions, toast } = useStore();
+  const auth = useAuth();
   // Leave and resume: remember the step on this device.
   const [step, setStep] = useState(() => {
     const s = typeof window === "undefined" ? 0 : Number(localStorage.getItem("payad.setupStep"));
     return s > 0 && s < 8 ? s : 0;
   });
-  const [biz, setBiz] = useState(BUSINESSES[0]!.name);
+  const [biz, setBiz] = useState(auth.status === "in" ? "" : BUSINESSES[0]!.name);
   const [me, setMe] = useState(OWNER.name);
   const [addAcc, setAddAcc] = useState(false);
   const [addRec, setAddRec] = useState(false);
@@ -96,7 +99,18 @@ export default function Setup() {
   const bankRecipients = state.recipients.filter((r) => r.kind === "bank");
 
   const next = () => (step < 7 ? setStep(step + 1) : finish());
-  const finish = () => {
+  const finish = async () => {
+    // Signed in: the business is created in the database, with you as its owner.
+    if (auth.status === "in") {
+      const sb = supabase();
+      const uid = auth.session?.user.id ?? "";
+      const { data: mine } = await sb.from("members").select("org_id").eq("user_id", uid).limit(1);
+      if (!mine?.length) {
+        const { error } = await sb.rpc("create_org", { p_name: biz.trim() || "My business", p_kind: "business" });
+        if (error) return toast(`Couldn't save your business: ${error.message}`, "danger");
+        await logSignIn("an invite").catch(() => {});
+      }
+    }
     localStorage.removeItem("payad.setupStep");
     actions.logEvent("create", "Finished setup");
     setFinished(true);

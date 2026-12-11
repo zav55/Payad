@@ -3,6 +3,7 @@
 import { Snowflake, WifiOff } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
 import { BottomNav } from "./nav/BottomNav";
 import { Sidebar } from "./nav/Sidebar";
@@ -13,6 +14,7 @@ import { SkeletonRows, Skeleton } from "./ui/Skeleton";
 import { Toaster } from "./ui/Toaster";
 
 const NAV_ROOTS = ["/home", "/inbox", "/payments", "/history", "/recipients", "/accounts", "/settings", "/system"];
+const PUBLIC = ["/", "/sign-in", "/privacy", "/terms"];
 const NO_NAV = [/\/new$/, /\/edit$/, /^\/draft/, /^\/review/, /^\/agent/];
 
 function showsNav(path: string) {
@@ -37,6 +39,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { state, online, actions } = useStore();
   const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const auth = useAuth();
+  const open = PUBLIC.some((p) => path === p || path.startsWith(p + "/"));
+  // App screens need a signed-in owner (or "look around with sample data").
+  const blocked = !open && (auth.status === "out" || (auth.status === "in" && auth.needsTotp));
   const touch = useRef<{ x: number; y: number } | null>(null);
 
   // Back is a swipe from the left edge.
@@ -59,7 +65,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [router]);
 
-  if (!mounted) return <LoadingShell />;
+  useEffect(() => {
+    if (blocked) router.replace("/sign-in");
+  }, [blocked, router]);
+
+  if (!mounted || (!open && auth.status === "loading") || blocked) return <LoadingShell />;
 
   const inApp = path !== "/" && !path.startsWith("/sign-in") && !path.startsWith("/setup");
   const nav = showsNav(path);

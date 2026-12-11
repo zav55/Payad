@@ -1,11 +1,13 @@
 "use client";
 
 import {
-  Bell, Briefcase, Building2, CalendarClock, ChevronRight, Clock, CreditCard, Download, FileText, Fingerprint, HelpCircle, Info, KeyRound, Languages, ListChecks, Lock,
+  Bell, Briefcase, Building2, CalendarClock, ChevronRight, Clock, CreditCard, Download, FileText, Fingerprint, HelpCircle, Info, KeyRound, Languages, ListChecks, Lock, LogOut,
   Mail, MessageCircle, Moon, SunMoon, Phone, PhoneCall, Plus, ShieldCheck, Smartphone, Snowflake, Trash2, User, UserPlus, Users, Wallet, Zap,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PasskeyList } from "@/components/auth/PasskeyList";
+import { TotpSetup } from "@/components/auth/TotpSetup";
 import { MODES } from "@/components/nav/Switcher";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
@@ -22,10 +24,13 @@ import { downloadText, historyCsv } from "@/lib/csv";
 import { addDays, fmtDate, fmtTime, rs } from "@/lib/format";
 import { describeSchedule } from "@/lib/schedule";
 import { FORWARD_ADDRESS, OWNER, PAYAD_CALLS, PAYAD_WHATSAPP, TODAY } from "@/lib/sample-data";
+import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
+import { supabase } from "@/lib/supabase";
 import { type Theme, useTheme } from "@/lib/theme";
 
-const THRESHOLDS = [25000, 50000, 75000, 100000, 200000, 500000];
+// The database caps the review limit at Rs 100,000 (non-negotiable 4).
+const THRESHOLDS = [25000, 50000, 75000, 100000];
 
 const FAQ = [
   ["Can Payad send money from my account?", "No. Payad never sends money and never logs in to your bank. You send every payment yourself from your bank app, with your own OTP."],
@@ -39,12 +44,22 @@ export default function Settings() {
   const { state, actions, requestReauth, toast, recipient, account } = useStore();
   const s = state.settings;
   const { theme, setTheme } = useTheme();
+  const auth = useAuth();
+  const real = auth.status === "in";
+  const [realTotp, setRealTotp] = useState<boolean | null>(null);
+  const totpOn = real ? !!realTotp : s.totpSet;
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState<string | null>(null);
   const [email, setEmail] = useState(s.email);
   const [bizName, setBizName] = useState("");
   const [invite, setInvite] = useState("");
   const [totp, setTotp] = useState("");
+  useEffect(() => {
+    if (!real) return;
+    supabase()
+      .auth.mfa.listFactors()
+      .then(({ data }) => setRealTotp(!!data?.totp.length));
+  }, [real, sheet]);
   const tog = (k: string) => setOpen(open === k ? null : k);
   const close = () => setSheet(null);
   const owner = state.businesses.find((b) => b.id === state.businessId);
@@ -161,10 +176,22 @@ export default function Settings() {
           onClick={() => setSheet("threshold")}
         />
         <Row icon={<Lock size={18} />} label="New recipient lock" value="24 hours" sub="Fixed. Protects you if someone gets into your phone." />
-        <Row icon={<Smartphone size={18} />} label="Passkeys and devices" value={`${state.devices.length}`} chevron onClick={() => setSheet("devices")} />
-        <Row icon={<KeyRound size={18} />} label="Authenticator app" value={s.totpSet ? <span className="text-ok">On</span> : <span className="text-warn">Not set up</span>} chevron onClick={() => setSheet("totp")} />
+        <Row icon={<Smartphone size={18} />} label="Passkeys and devices" value={real ? undefined : `${state.devices.length}`} chevron onClick={() => setSheet("devices")} />
+        <Row icon={<KeyRound size={18} />} label="Authenticator app" value={totpOn ? <span className="text-ok">On</span> : <span className="text-warn">Not set up</span>} chevron onClick={() => setSheet("totp")} />
         <Button block variant="danger" size="lg" icon={<Snowflake size={18} />} onClick={() => (state.mode === "paused" ? actions.unfreeze() : setSheet("freeze"))}>
           {state.mode === "paused" ? "Unfreeze" : "Freeze everything"}
+        </Button>
+        <Button
+          block
+          variant="secondary"
+          icon={<LogOut size={18} />}
+          onClick={async () => {
+            if (real) await auth.signOut();
+            else auth.leaveDemo();
+            router.replace("/sign-in");
+          }}
+        >
+          {real ? "Sign out" : "Leave sample data and sign in"}
         </Button>
       </Group>
 
@@ -332,7 +359,7 @@ export default function Settings() {
       </Sheet>
 
       <Sheet open={sheet === "devices"} onClose={close} title="Passkeys and devices">
-        <div className="space-y-2 pb-2">
+        {real ? <PasskeyList /> : <div className="space-y-2 pb-2">
           {state.devices.map((d) => (
             <Row
               key={d.id}
@@ -358,10 +385,11 @@ export default function Settings() {
               }
             />
           ))}
-        </div>
+        </div>}
       </Sheet>
 
       <Sheet open={sheet === "totp"} onClose={close} title="Authenticator app">
+        {real ? <RealTotp on={!!realTotp} onDone={() => { toast("Authenticator app is on", "ok"); close(); }} /> : <>
         <p className="mb-3 text-center text-[14px] text-mute">{s.totpSet ? "Your authenticator app is set up. Reset it if you changed phones." : "Add Payad to Google or Microsoft Authenticator, then enter the 6-digit code."}</p>
         <p className="mx-auto mb-3 w-fit rounded-full bg-surface px-3 py-1 text-[13px] text-mute num">Key: JBSW Y3DP EHPK 3PXP</p>
         <input className={inputCls + " text-center tracking-[0.5em] num"} inputMode="numeric" maxLength={6} placeholder="000000" value={totp} onChange={(e) => setTotp(e.target.value.replace(/\D/g, ""))} />
@@ -379,6 +407,7 @@ export default function Settings() {
         >
           {s.totpSet ? "Reset" : "Turn on"}
         </Button>
+      </>}
       </Sheet>
 
       <Sheet open={sheet === "freeze"} onClose={close} title="Freeze everything?">
@@ -479,5 +508,31 @@ export default function Settings() {
         </div>
       </Sheet>
     </Screen>
+  );
+}
+
+/** Turns on the real authenticator app, or moves it to a new phone (the old one stops working). */
+function RealTotp({ on, onDone }: { on: boolean; onDone: () => void }) {
+  const { requestReauth } = useStore();
+  const [setting, setSetting] = useState(false);
+  if (setting)
+    return (
+      <TotpSetup
+        onDone={async () => {
+          const sb = supabase();
+          const { data } = await sb.auth.mfa.listFactors();
+          const newest = [...(data?.totp ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+          for (const f of data?.totp ?? []) if (f.id !== newest?.id) await sb.auth.mfa.unenroll({ factorId: f.id });
+          onDone();
+        }}
+      />
+    );
+  return (
+    <div className="pb-2 text-center">
+      <p className="mb-4 text-[14px] text-mute">{on ? "Your authenticator app is on. Set it up again if you changed phones; the old one stops working." : "If you lose your phone, your email plus a code from Google or Microsoft Authenticator gets you back in."}</p>
+      <Button block onClick={async () => (on ? (await requestReauth("Move your authenticator app")) && setSetting(true) : setSetting(true))}>
+        {on ? "Set up on a new phone" : "Turn on"}
+      </Button>
+    </div>
   );
 }

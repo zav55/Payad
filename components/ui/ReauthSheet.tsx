@@ -2,54 +2,97 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Fingerprint } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CodeBoxes } from "@/components/auth/CodeBoxes";
+import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
+import { plainError, supabase } from "@/lib/supabase";
+import { Banner } from "./Banner";
 import { Button } from "./Button";
 import { Sheet } from "./Sheet";
 import { cx } from "./cx";
 
 /**
- * Fingerprint prompt before sensitive actions, with a PIN fallback.
- * UI only for now: phase 4 calls WebAuthn (passkey) here.
+ * "Confirm it's you" before sensitive actions.
+ * Signed in: the passkey is asked again (fingerprint or face); the authenticator
+ * code is the fallback. Sample-data mode: a simulated check, nothing is saved.
  */
 export function ReauthSheet() {
   const { reauth, setReauth } = useStore();
-  const [stage, setStage] = useState<"idle" | "scanning" | "ok" | "pin">("idle");
-  const [pin, setPin] = useState("");
+  const auth = useAuth();
+  const real = auth.status === "in";
+  const [stage, setStage] = useState<"idle" | "scanning" | "ok" | "code">("idle");
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [totpId, setTotpId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!reauth || !real) return;
+    supabase()
+      .auth.mfa.listFactors()
+      .then(({ data }) => setTotpId(data?.totp[0]?.id ?? null));
+  }, [reauth, real]);
 
   const finish = (ok: boolean) => {
     setStage("idle");
-    setPin("");
+    setCode("");
+    setError(null);
     reauth?.resolve(ok);
     setReauth(null);
   };
 
-  const scan = () => {
-    setStage("scanning");
-    setTimeout(() => {
-      setStage("ok");
-      navigator.vibrate?.(18);
-      setTimeout(() => finish(true), 550);
-    }, 900);
+  const confirmed = () => {
+    setStage("ok");
+    navigator.vibrate?.(18);
+    setTimeout(() => finish(true), 550);
   };
 
-  const typePin = (d: string) => {
-    const next = (pin + d).slice(0, 6);
-    setPin(next);
-    if (next.length === 6) setTimeout(() => finish(true), 250);
+  const scan = async () => {
+    setError(null);
+    setStage("scanning");
+    if (!real) return setTimeout(confirmed, 900);
+    const sb = supabase();
+    const before = auth.session?.user.id;
+    const { data, error } = await sb.auth.signInWithPasskey();
+    if (error) {
+      setStage("idle");
+      return setError(plainError(error));
+    }
+    // A passkey for a different person must never stand in for the owner.
+    if (!before || data?.user?.id !== before) {
+      await auth.signOut();
+      setStage("idle");
+      setError("That passkey belongs to someone else. You've been signed out.");
+      return;
+    }
+    confirmed();
   };
+
+  const checkCode = async (v: string) => {
+    setError(null);
+    if (!real) return setTimeout(confirmed, 250);
+    if (!totpId) return;
+    const { error } = await supabase().auth.mfa.challengeAndVerify({ factorId: totpId, code: v });
+    if (error) {
+      setCode("");
+      return setError(plainError(error));
+    }
+    confirmed();
+  };
+
+  const canUseCode = !real || !!totpId;
 
   return (
     <Sheet open={!!reauth} onClose={() => finish(false)} title="Confirm it's you">
       <div className="flex flex-col items-center pb-2 text-center">
         <p className="mb-6 max-w-[280px] text-[15px] text-mute">{reauth?.reason}</p>
-        {stage !== "pin" ? (
+        {stage !== "code" ? (
           <>
             <motion.button
               onClick={scan}
               disabled={stage !== "idle"}
               whileTap={{ scale: 0.94 }}
-              aria-label="Confirm with fingerprint"
+              aria-label="Confirm with fingerprint or face"
               className={cx("relative grid h-28 w-28 place-items-center rounded-full border", stage === "ok" ? "border-accent bg-accent/15 text-accent" : "border-line bg-surface text-ink")}
             >
               {stage === "scanning" && <motion.span className="absolute inset-0 rounded-full border-2 border-accent" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1.35, opacity: 0 }} transition={{ repeat: Infinity, duration: 0.9 }} />}
@@ -66,29 +109,37 @@ export function ReauthSheet() {
               </AnimatePresence>
             </motion.button>
             <p className="mt-4 text-[15px] font-medium">{stage === "scanning" ? "Checking…" : stage === "ok" ? "Confirmed" : "Touch to confirm with fingerprint or face"}</p>
-            <Button variant="ghost" className="mt-4" onClick={() => setStage("pin")}>
-              Use PIN instead
-            </Button>
+            {error && (
+              <Banner tone="danger" className="mt-4 w-full text-left">
+                {error}
+              </Banner>
+            )}
+            {canUseCode && (
+              <Button variant="ghost" className="mt-4" onClick={() => (setError(null), setStage("code"))}>
+                Use authenticator code instead
+              </Button>
+            )}
           </>
         ) : (
           <>
-            <div className="mb-6 flex gap-3" aria-label={`${pin.length} of 6 digits`}>
-              {Array.from({ length: 6 }).map((_, i) => (
-                <span key={i} className={cx("h-3.5 w-3.5 rounded-full", i < pin.length ? "bg-accent-fill" : "bg-line")} />
-              ))}
+            <div className="w-full max-w-[340px]">
+              <CodeBoxes
+                value={code}
+                autoFocus
+                label="Authenticator code"
+                onChange={(v) => {
+                  setCode(v);
+                  if (v.length === 6) void checkCode(v);
+                }}
+              />
             </div>
-            <div className="grid w-full max-w-[300px] grid-cols-3 gap-2">
-              {["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map((k, i) =>
-                k === "" ? (
-                  <span key={i} />
-                ) : (
-                  <button key={i} onClick={() => (k === "⌫" ? setPin(pin.slice(0, -1)) : typePin(k))} className="h-14 rounded-2xl bg-surface text-[22px] num active:bg-surface-2">
-                    {k}
-                  </button>
-                ),
-              )}
-            </div>
-            <Button variant="ghost" className="mt-3" onClick={() => setStage("idle")}>
+            <p className="mt-3 text-[13px] text-mute">The 6-digit code for Payad in your authenticator app.</p>
+            {error && (
+              <Banner tone="danger" className="mt-4 w-full text-left">
+                {error}
+              </Banner>
+            )}
+            <Button variant="ghost" className="mt-3" onClick={() => (setError(null), setStage("idle"))}>
               Use fingerprint
             </Button>
           </>

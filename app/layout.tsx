@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/opsz.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-600.css";
 import "./globals.css";
+import { AuthProvider } from "@/lib/auth";
 import { PayadProvider } from "@/lib/store";
 import { AppShell } from "@/components/AppShell";
 import { THEME_SCRIPT } from "@/lib/theme-script";
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <PayadProvider>
-          <AppShell>{children}</AppShell>
-        </PayadProvider>
+        <AuthProvider>
+          <PayadProvider>
+            <AppShell>{children}</AppShell>
+          </PayadProvider>
+        </AuthProvider>
       </body>
     </html>
   );
