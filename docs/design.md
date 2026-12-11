@@ -1,6 +1,6 @@
 # Design guide
 
-Payad should feel like a premium iPhone app: dark, calm, glassy, smooth. Take the **feel** of the inspiration videos, never copy their brands, logos, illustrations or names.
+Payad should feel like a premium iPhone app: calm, clear and smooth, in a white theme and a black theme that follow the phone's own setting. Take the **feel** of the inspiration videos, never copy their brands, logos, illustrations or names.
 
 Stills from each video are in `docs/inspiration/` (8 frames per video). Look at them before building a screen.
 
@@ -15,33 +15,52 @@ Stills from each video are in `docs/inspiration/` (8 frames per video). Look at 
 | 5 | `5-cards-activity-keypad-success.jpg` | Stacked colourful cards that fan out; swipeable card carousel; two pill action buttons; notification card; activity rows with icon, name, date, amount; big keypad; illustrated success screen | Home accounts carousel, quick actions, alert strip, History rows, amount keypad, success screen |
 | 6 | `6-glass-bar-account-switcher.jpg` | Glass bottom bar that expands into account list; long-press shows status options with coloured dots | Business switcher and agent mode (Active / Quiet / Paused) |
 
-## Colour (dark only for Level 1)
+## Colour (light and dark, from the videos only)
 
-The videos are near-black with one bright accent. Payad uses deep purple-black with the brand gradient.
+Every colour comes from the reference videos: white and a warm off-white (inspiration 4, 5 and 6), black and dark greys (inspiration 1 and 2), and the blue, yellow, cream, pink and red of the cards in inspiration 5. No gradients, no purple. The app follows the phone's light or dark setting and has no switch of its own (Apple HIG, Dark Mode). Tokens live in `app/globals.css`; `tests/contrast.test.ts` checks that every text pair reaches 4.5:1 in both themes.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg` | `#0B0814` | App background |
-| `--surface` | `#15101F` | Cards, sheets, rows |
-| `--surface-2` | `#1E1730` | Pressed rows, inputs, expanded pickers |
-| `--glass` | `rgba(30,23,48,0.6)` + `backdrop-filter: blur(24px) saturate(140%)` | Nav pill, expanded menu, switcher |
-| `--line` | `#2A2240` | Dividers, borders |
-| `--ink` | `#F3F0FF` | Main text |
-| `--mute` | `#A39DC0` | Labels, secondary text |
-| `--p` | `#7b5cf6` | Primary |
-| `--p2` | `#22d3ee` | Gradient end, links, success ticks |
-| `--grad` | `linear-gradient(135deg, var(--p), var(--p2))` | Primary buttons, agent button, Today card edge |
-| `--warn` | `#F5B544` | Unmatched, waiting |
-| `--danger` | `#F25C7A` | High-value warning, freeze, delete |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#F6F4F1` | `#000000` | App background |
+| `--surface` | `#FFFFFF` | `#121212` | Cards, grouped lists, sheets' rows |
+| `--surface-2` | `#EFECE8` | `#1E1E1E` | Secondary buttons, pressed rows |
+| `--line` | `#E4E0DA` | `#2A2A2A` | Hairlines between rows, borders |
+| `--ink` | `#0A0A0A` | `#FFFFFF` | Main text |
+| `--mute` | `#6B6B6F` | `#9C9CA3` | Secondary text |
+| `--accent` | `#0C5AFC` | `#1877FC` | Blue text, icons, focus ring |
+| `--accent-fill` | `#0C5AFC` | `#0C5AFC` | Primary buttons and badges under white text |
+| `--inverse` | `#0A0A0A` | `#FFFFFF` | Strong neutral buttons (Continue), toasts |
+| `--hero` | `#0A0A0A` | `#121212` | Black top panel on Home (inspiration 5) |
+| `--warn` | `#8A6200` | `#FCBA00` | Waiting, unmatched (text); yellow `#FCBA00` for fills |
+| `--danger` | `#D92D20` | `#FF5A4F` | Errors (text); `--danger-fill` `#D92D20` under white text |
+| `--ok` | `#16843D` | `#32D26A` | Matched, connected |
+| `--glass` | white 72% | `#1E1E1E` 72% | Nav pill, menu, switcher only, with `blur(20px) saturate(180%)` |
 
-Account cards get one colour each (picked per bank when added), bright and flat like inspiration 5, with dark text where the colour is light.
+Video 6 colours, the same in both themes: yellow `#FCBA00`, blue `#1877FC`, cream `#FCF6F0`, pink `#F7B6D2`, red `#E8332A`, black `#0A0A0A`. Account cards, bank marks and avatars use these, each with black or white text. Each card carries three flat shapes in the other colours.
 
 ## Type
 
-- Inter (Latin) + Noto Nastaliq Urdu or Noto Naskh Arabic (Urdu). Urdu text right-to-left.
-- Amounts: Inter 700, `font-variant-numeric: tabular-nums`. Big amount 44-56px; card amount 28px.
-- Titles 24-32px 700; body 16px; labels 13-14px; nothing below 12px.
+- Inter Variable with optical sizing (`opsz` axis) for all Latin text: close to SF Pro in inspiration 1, 2, 4 and 6, and the same on Android. Tabular figures for every amount.
+- Noto Nastaliq Urdu for Urdu, right to left, line height 2.1, never below 14px.
+- Scale (iOS default sizes): large title 34/41 bold, title 28, headline 17 semibold, body 16-17, subhead 15, footnote 13. Nothing below 11px.
+- Tracking tightens with size: about -0.025em on titles and big amounts, -0.01em on 16px labels, 0 on small text.
+- Amounts: semibold, not bold. Big amount 44-56px, card amount 30px, due-today amount 34px.
 - Rupee format: `Rs 2,00,000` (Pakistani grouping: lakh/crore).
+
+## Buttons
+
+One emphasis level per job, highest first (the shadcn and Material convention):
+
+| Variant | Look | Use |
+| --- | --- | --- |
+| `primary` | Blue fill, white text | The one action a screen exists for: Save, Open draft, I've sent it |
+| `inverse` | Black fill (white in dark) | Sign-in and Continue, as in inspiration 4 |
+| `secondary` | Grey fill | Everyday actions beside a primary |
+| `outline` | Hairline border | Low emphasis |
+| `ghost` | Blue text only | Cancel, Skip, Reset all |
+| `danger` | Red fill `#D92D20` | Delete, freeze |
+
+Heights: 36px inline, 44px default, 52px for the main bottom action. Pills, fully round. Pressing scales to 0.97 in 100ms.
 
 ## Shape and spacing
 
@@ -52,13 +71,17 @@ Account cards get one colour each (picked per bank when added), bright and flat 
 
 ## Motion
 
-- Springs, not linear (Framer Motion: `type: "spring", stiffness: 380, damping: 32`).
-- Inline picker rows expand in place (height + fade), like inspiration 1.
-- Nav pill expands into the menu from its own position (shared layout animation), like inspiration 2.
-- Cards fan out from a stack on Home load once per session, like inspiration 5.
-- Splash orb: press scales down 0.96, release bursts icons outward with physics, like inspiration 4.
+- Springs with Apple's model, written as framer-motion `bounce` and `duration` (`components/ui/motion.ts`): `bounce: 0, duration: 0.4` for ordinary UI, no overshoot. A small bounce (0.12-0.3) only after a throw: sheets, the splash bubbles, the card fan.
+- Press feedback is instant: scale 0.97 over 100ms. Exits are faster than entrances (about 180ms).
+- Everything can be interrupted; nothing locks input while it moves.
+- Screens fade in over 200ms on navigation (`app/template.tsx`).
+- Inline picker rows expand in place (height and fade), like inspiration 1.
+- The nav pill morphs into the menu with a short blur cross-fade, like inspiration 2. Behind it, three black blobs grow from the nav and merge, like inspiration 3.
+- Cards fan out from a stack on Home once per session, like inspiration 5.
+- Splash lens: press scales to 0.96 and speeds up the rim; release throws the bubbles out, like inspiration 4.
+- Toasts and menus materialise with blur and scale together, not opacity alone.
 - Haptics (where the browser allows) on Save, I've sent it, and confirm.
-- Everything respects `prefers-reduced-motion`: fades only.
+- `prefers-reduced-motion`: fades only. `prefers-reduced-transparency`: glass becomes a solid surface.
 
 ## Components to build once
 
@@ -66,7 +89,7 @@ Account cards get one colour each (picked per bank when added), bright and flat 
 
 ## Libraries
 
-- Tailwind CSS with the tokens above as CSS variables
+- Tailwind CSS with the tokens above as CSS variables; `dark:` follows the phone setting
 - Framer Motion for springs and shared layouts
 - Lucide icons (thin, 1.75 stroke)
 - No UI kit that fights the custom look.

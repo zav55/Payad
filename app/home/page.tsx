@@ -21,9 +21,9 @@ import { useStore } from "@/lib/store";
 function SectionHead({ title, href }: { title: string; href: string }) {
   const { state } = useStore();
   return (
-    <div className="mb-3 mt-8 flex items-center justify-between">
-      <h2 className="text-[18px] font-semibold">{title}</h2>
-      <Link href={href} className="flex items-center gap-1 text-[14px] text-p2">
+    <div className="mb-3 mt-8 flex items-center justify-between px-1">
+      <h2 className="text-[20px] font-semibold tracking-[-0.015em]">{title}</h2>
+      <Link href={href} className="flex items-center gap-1 text-[14px] text-accent">
         {t(state.lang, "See all")} <ArrowRight size={14} />
       </Link>
     </div>
@@ -40,16 +40,16 @@ function AlertStrip({ id, tone, icon, text, onOpen }: { id: string; tone: "dange
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.7}
       onDragEnd={(_, i) => Math.abs(i.offset.x) > 100 && actions.dismissAlert(id)}
-      exit={{ opacity: 0, x: 200, height: 0, marginBottom: 0 }}
+      exit={{ opacity: 0, x: 200, height: 0, marginBottom: 0, transition: { duration: 0.22 } }}
       className="mb-2"
     >
       <button
         onClick={onOpen}
-        className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[14px] ${tone === "danger" ? "border-danger/30 bg-danger/10 text-[#ffd0da]" : "border-warn/30 bg-warn/10 text-warn"}`}
+        className="card flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-[15px]"
       >
-        {icon}
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${tone === "danger" ? "bg-danger-fill text-white" : "bg-yellow text-black"}`}>{icon}</span>
         <span className="flex-1">{text}</span>
-        <ArrowRight size={16} />
+        <ArrowRight size={16} className="text-mute" />
       </button>
     </motion.div>
   );
@@ -80,21 +80,21 @@ export default function Home() {
     review && !state.dismissedAlerts.includes("review") && {
       id: "review",
       tone: "danger" as const,
-      icon: <Lock size={18} />,
+      icon: <Lock size={16} />,
       text: "1 draft over Rs 1 lakh needs your review",
       onOpen: () => router.push(`/review/${review.id}`),
     },
     missed && !state.dismissedAlerts.includes("missed") && {
       id: "missed",
       tone: "warn" as const,
-      icon: <AlertTriangle size={18} />,
+      icon: <AlertTriangle size={16} />,
       text: `Missed yesterday: ${recipient(rule(missed.ruleId)?.recipientId)?.name}`,
       onOpen: () => router.push("/inbox?tab=missed"),
     },
     !state.settings.totpSet && !state.dismissedAlerts.includes("totp") && {
       id: "totp",
       tone: "warn" as const,
-      icon: <ShieldAlert size={18} />,
+      icon: <ShieldAlert size={16} />,
       text: "Set up your authenticator app as a backup",
       onOpen: () => router.push("/settings#safety"),
     },
@@ -102,52 +102,75 @@ export default function Home() {
 
   return (
     <Screen>
-      <header className="flex items-center gap-3 pb-2 pt-[calc(16px+env(safe-area-inset-top))]">
-        <div className="flex-1">
-          <p className={`text-[24px] font-bold leading-tight ${state.lang === "ur" ? "urdu" : ""}`}>
-            {L(greet)}, {OWNER.firstName}
-          </p>
-          <p className="mt-0.5 text-[13px] text-mute">
-            {fmtLong(now)} · <span className="text-mute/80">{islamicDate(now)}</span>
-          </p>
-        </div>
-        <button
-          aria-label="Profile. Long-press to switch business or agent mode"
-          onPointerDown={() => {
-            long.current = false;
-            press.current = setTimeout(() => {
-              long.current = true;
-              navigator.vibrate?.(10);
-              setSwitcher(true);
-            }, 420);
-          }}
-          onPointerUp={() => press.current && clearTimeout(press.current)}
-          onPointerLeave={() => press.current && clearTimeout(press.current)}
-          onClick={() => !long.current && setSwitcher(true)}
-          onContextMenu={(e) => e.preventDefault()}
-          className="relative"
-        >
-          <Avatar name={OWNER.name} size={46} />
-          <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-bg" style={{ background: mode.color }} title={`Agent: ${mode.label}`} />
-        </button>
-      </header>
+      {/* Black panel at the top, as in inspiration 5: greeting, the bank cards, two pill actions. */}
+      <section className="-mx-4 rounded-b-[32px] bg-hero px-4 pb-5 text-on-hero pt-[calc(16px+env(safe-area-inset-top))]">
+        <header className="flex items-center gap-3 pb-5">
+          <div className="min-w-0 flex-1">
+            <p className={`truncate text-[24px] font-semibold leading-tight tracking-[-0.02em] ${state.lang === "ur" ? "urdu" : ""}`}>
+              {L(greet)}, {OWNER.firstName}
+            </p>
+            <p className="mt-0.5 text-[13px] text-white/60">
+              {fmtLong(now)} · {islamicDate(now)}
+            </p>
+          </div>
+          <button
+            aria-label="Profile. Long-press to switch business or agent mode"
+            onPointerDown={() => {
+              long.current = false;
+              press.current = setTimeout(() => {
+                long.current = true;
+                navigator.vibrate?.(10);
+                setSwitcher(true);
+              }, 420);
+            }}
+            onPointerUp={() => press.current && clearTimeout(press.current)}
+            onPointerLeave={() => press.current && clearTimeout(press.current)}
+            onClick={() => !long.current && setSwitcher(true)}
+            onContextMenu={(e) => e.preventDefault()}
+            className="relative"
+          >
+            <Avatar name={OWNER.name} size={44} />
+            <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-hero" style={{ background: mode.color }} title={`Agent: ${mode.label}`} />
+          </button>
+        </header>
 
-      {/* 1. Today card */}
-      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="grad-edge mt-3 overflow-hidden rounded-card p-5">
-        <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full opacity-30 blur-2xl" style={{ background: "var(--grad)" }} />
-        <p className="text-[13px] font-medium uppercase tracking-wide text-mute">Today</p>
+        <CardCarousel
+          onDark
+          accounts={accounts}
+          paid={(id) => paidInMonth(state.history, month, id)}
+          onOpen={(id) => router.push(`/accounts/${id}`)}
+          onAdd={() => router.push("/accounts/new")}
+        />
+
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <Button size="lg" className="!bg-hero-2 !px-3 text-white" icon={<Plus size={18} />} onClick={() => router.push("/agent")}>
+            {L("New payment")}
+          </Button>
+          <Button size="lg" className="!bg-hero-2 !px-3 text-white" icon={<UserPlus size={18} />} onClick={() => router.push("/recipients/new")}>
+            {L("Add recipient")}
+          </Button>
+        </div>
+      </section>
+
+      {/* Due today */}
+      <motion.section
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="card mt-5 rounded-card p-5"
+      >
         {dueToday.length ? (
           <>
-            <p className="mt-2 text-[22px] font-semibold leading-snug">
+            <h2 className="text-[17px] font-semibold">
               {dueToday.length} payment{dueToday.length > 1 ? "s" : ""} due today
-            </p>
-            <p className="text-[34px] font-bold leading-tight num">{rs(dueTotal)}</p>
-            <Button className="mt-4" onClick={() => router.push("/inbox")} icon={<ArrowRight size={16} />}>
+            </h2>
+            <p className="mt-1 whitespace-nowrap text-[34px] font-semibold leading-tight tracking-[-0.025em] num">{rs(dueTotal)}</p>
+            <Button block className="mt-4" onClick={() => router.push("/inbox")} icon={<ArrowRight size={16} />}>
               {L("Open Inbox")}
             </Button>
           </>
         ) : (
-          <p className="mt-2 text-[18px]">
+          <p className="text-[17px]">
             Nothing due today.{" "}
             {nextUp && (
               <span className="text-mute">
@@ -158,7 +181,7 @@ export default function Home() {
         )}
       </motion.section>
 
-      {/* 2. Alert strip */}
+      {/* Alerts */}
       <div className="mt-3">
         <AnimatePresence>
           {alerts.map((a) => (
@@ -167,45 +190,30 @@ export default function Home() {
         </AnimatePresence>
       </div>
 
-      {/* 3. Accounts carousel */}
-      <section className="mt-5">
-        <CardCarousel accounts={accounts} paid={(id) => paidInMonth(state.history, month, id)} onOpen={(id) => router.push(`/accounts/${id}`)} onAdd={() => router.push("/accounts/new")} />
-      </section>
-
-      {/* 4. Quick actions */}
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <Button variant="secondary" size="lg" className="!px-3 text-[15px]" icon={<Plus size={18} />} onClick={() => router.push("/agent")}>
-          {L("New payment")}
-        </Button>
-        <Button variant="secondary" size="lg" className="!px-3 text-[15px]" icon={<UserPlus size={18} />} onClick={() => router.push("/recipients/new")}>
-          {L("Add recipient")}
-        </Button>
-      </div>
-
       {/* 5. Upcoming */}
       <SectionHead title={L("Upcoming")} href="/payments" />
-      <div className="space-y-2">
+      <div className="card overflow-hidden rounded-card [&>*+*]:border-t [&>*+*]:border-line">
         {up.slice(0, 5).map(({ rule: r, date }) => {
           const rec = recipient(r.recipientId);
           return (
-            <motion.button key={r.id + date} whileTap={{ scale: 0.985 }} onClick={() => router.push(`/payments/${r.id}`)} className="flex w-full items-center gap-3 rounded-row bg-surface p-3 text-left">
+            <motion.button key={r.id + date} whileTap={{ scale: 0.985 }} onClick={() => router.push(`/payments/${r.id}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-surface-2">
               <RecipientAvatar r={rec} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-medium">{rec?.name}</span>
-                <span className="mt-0.5 flex items-center gap-2 text-[12px] text-mute">
+                <span className="block truncate text-[16px] font-medium tracking-[-0.01em]">{rec?.name}</span>
+                <span className="mt-0.5 flex items-center gap-2 text-[13px] text-mute">
                   {fmtDay(date)} <AccountChip account={account(r.accountId)} />
                 </span>
               </span>
-              <span className="text-[15px] font-semibold num">{rs(r.amount)}</span>
+              <span className="text-[16px] font-semibold num">{rs(r.amount)}</span>
             </motion.button>
           );
         })}
-        {up.length === 0 && <p className="rounded-row bg-surface p-4 text-[14px] text-mute">Nothing in the next 7 days.</p>}
+        {up.length === 0 && <p className="p-4 text-[15px] text-mute">Nothing in the next 7 days.</p>}
       </div>
 
       {/* 6. Recent activity */}
       <SectionHead title={L("Recent activity")} href="/history" />
-      <div className="space-y-2">
+      <div className="card overflow-hidden rounded-card [&>*+*]:border-t [&>*+*]:border-line *:!rounded-none *:!bg-transparent">
         {state.history.slice(0, 5).map((h) => (
           <ActivityRow key={h.id} item={h} recipient={recipient(h.recipientId)} account={account(h.accountId)} onClick={() => router.push(`/history/${h.id}`)} />
         ))}

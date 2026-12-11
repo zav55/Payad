@@ -23,7 +23,7 @@ export default function NewRecipient() {
             <Button block size="lg" variant="outline" className="!border-white/40 !text-white" onClick={() => router.push("/payments/new")}>
               Set up a payment
             </Button>
-            <Button block size="lg" className="!bg-white !bg-none !text-[#2a1f6b]" onClick={() => router.replace(`/recipients/${done.id}`)}>
+            <Button block size="lg" className="!bg-yellow !text-black" onClick={() => router.replace(`/recipients/${done.id}`)}>
               Done
             </Button>
           </>

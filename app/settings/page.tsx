@@ -88,7 +88,7 @@ export default function Settings() {
           </p>
           <div className="grid grid-cols-3 gap-2">
             {MODES.map((m) => (
-              <button key={m.value} onClick={() => changeMode(m.value)} aria-pressed={state.mode === m.value} className={cx("rounded-2xl border p-2.5 text-left", state.mode === m.value ? "border-p bg-surface-2" : "border-line")}>
+              <button key={m.value} onClick={() => changeMode(m.value)} aria-pressed={state.mode === m.value} className={cx("rounded-2xl border p-2.5 text-left", state.mode === m.value ? "border-accent bg-surface-2" : "border-line")}>
                 <span className="mb-1 block h-2.5 w-2.5 rounded-full" style={{ background: m.color }} />
                 <span className="block text-[14px] font-medium">{m.label}</span>
                 <span className="block text-[11px] leading-tight text-mute">{m.sub}</span>
@@ -118,7 +118,7 @@ export default function Settings() {
             </div>
           </div>
         )}
-        <ExpandRow icon={<Moon size={18} />} label="Quiet hours" value={`${fmtTime(s.quietFrom)} – ${fmtTime(s.quietTo)}`} open={open === "quiet"} onToggle={() => tog("quiet")}>
+        <ExpandRow icon={<Moon size={18} />} label="Quiet hours" value={`${fmtTime(s.quietFrom)} to ${fmtTime(s.quietTo)}`} open={open === "quiet"} onToggle={() => tog("quiet")}>
           <p className="mb-2 px-1 text-[13px] text-mute">No calls from</p>
           <ClockPicker value={s.quietFrom} onChange={(v) => actions.updateSettings({ quietFrom: v })} />
           <p className="mb-2 mt-3 px-1 text-[13px] text-mute">until</p>
@@ -145,7 +145,7 @@ export default function Settings() {
         />
         <Row icon={<Lock size={18} />} label="New recipient lock" value="24 hours" sub="Fixed. Protects you if someone gets into your phone." />
         <Row icon={<Smartphone size={18} />} label="Passkeys and devices" value={`${state.devices.length}`} chevron onClick={() => setSheet("devices")} />
-        <Row icon={<KeyRound size={18} />} label="Authenticator app" value={s.totpSet ? <span className="text-ok">On ✓</span> : <span className="text-warn">Not set up</span>} chevron onClick={() => setSheet("totp")} />
+        <Row icon={<KeyRound size={18} />} label="Authenticator app" value={s.totpSet ? <span className="text-ok">On</span> : <span className="text-warn">Not set up</span>} chevron onClick={() => setSheet("totp")} />
         <Button block variant="danger" size="lg" icon={<Snowflake size={18} />} onClick={() => (state.mode === "paused" ? actions.unfreeze() : setSheet("freeze"))}>
           {state.mode === "paused" ? "Unfreeze" : "Freeze everything"}
         </Button>
@@ -306,7 +306,7 @@ export default function Settings() {
                 toast(v > s.threshold ? `Changes to ${rs(v)} in 24 hours` : `Limit is now ${rs(v)}`, "ok");
                 close();
               }}
-              className={cx("h-14 rounded-2xl border text-[14px] font-medium num", v === s.threshold ? "border-p bg-surface-2" : "border-line bg-surface")}
+              className={cx("h-14 rounded-2xl border text-[14px] font-medium num", v === s.threshold ? "border-accent bg-surface-2" : "border-line bg-surface")}
             >
               {rs(v)}
             </button>
@@ -412,7 +412,7 @@ export default function Settings() {
 
       <Sheet open={sheet === "plan"} onClose={close} title="Plan and billing">
         <div className="space-y-2 pb-2">
-          <div className="grad-edge rounded-card p-4">
+          <div className="card rounded-card p-4">
             <p className="text-[13px] text-mute">Current plan</p>
             <p className="text-[22px] font-bold">Business</p>
             <p className="text-[14px] text-mute">All accounts, AI calls, Rs 1 lakh review, bills, 1 extra seat</p>

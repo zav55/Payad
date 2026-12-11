@@ -142,7 +142,7 @@ export function RecipientForm({ onSave, initial, saveLabel = "Save recipient" }:
       )}
 
       <p className="flex items-start gap-2 rounded-2xl bg-surface px-4 py-3 text-[13px] text-mute">
-        <Lock size={16} className="mt-0.5 shrink-0 text-p2" /> New recipients are locked for 24 hours before any payment to them, and we email you when one is added. This protects you if someone gets into your phone.
+        <Lock size={16} className="mt-0.5 shrink-0 text-accent" /> New recipients are locked for 24 hours before any payment to them, and we email you when one is added. This protects you if someone gets into your phone.
       </p>
       <Button block size="lg" disabled={!valid} onClick={save}>
         {saveLabel}

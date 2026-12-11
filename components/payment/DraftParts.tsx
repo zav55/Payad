@@ -5,9 +5,9 @@ import type { Account, Recipient } from "@/lib/types";
 
 export function sendSteps(acc?: Account, rec?: Recipient): string {
   const bank = bankById(acc?.bankId)?.name.replace(/ Bank$/, "") ?? "bank";
-  if (rec?.kind === "bill") return `Open your ${bank} app → Bill payment → ${rec.biller} → consumer no. → enter amount → OTP.`;
+  if (rec?.kind === "bill") return `Open your ${bank} app. Tap Bill payment, then ${rec.biller}. Enter the consumer number and the amount, then your OTP.`;
   if (rec?.kind === "card") return `This is charged to your card on file. Check the card has enough limit.`;
-  return `Open your ${bank} app → Payees → ${rec?.name} → enter amount → OTP.`;
+  return `Open your ${bank} app. Tap Payees, then ${rec?.name}. Enter the amount, then your OTP.`;
 }
 
 export function FromCard({ acc }: { acc?: Account }) {

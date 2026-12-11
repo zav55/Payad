@@ -20,7 +20,7 @@ export function Segmented<T extends string>({
 }) {
   const id = useId();
   return (
-    <div role="tablist" className={cx("flex gap-1 overflow-x-auto no-scrollbar rounded-full bg-surface p-1", className)}>
+    <div role="tablist" className={cx("flex gap-0.5 overflow-x-auto no-scrollbar rounded-full bg-ink/[0.06] p-[3px]", className)}>
       {options.map((o) => {
         const active = o.value === value;
         const c = counts?.[o.value];
@@ -30,13 +30,12 @@ export function Segmented<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(o.value)}
-            className={cx("relative h-9 flex-1 whitespace-nowrap rounded-full px-3 text-[13px] font-medium", active ? "text-ink" : "text-mute")}
+            className={cx("relative h-9 flex-1 whitespace-nowrap rounded-full px-3 text-[14px] font-medium transition-colors duration-150", active ? "text-ink" : "text-mute")}
           >
-            {active && <motion.span layoutId={`seg-${id}`} transition={spring} className="absolute inset-0 rounded-full bg-surface-2 border border-line" />}
+            {active && <motion.span layoutId={`seg-${id}`} transition={spring} className="absolute inset-0 rounded-full bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:bg-line" />}
             <span className="relative inline-flex items-center gap-1.5">
-              {active && <span className="h-1.5 w-1.5 rounded-full bg-p2" />}
               {o.label}
-              {c ? <span className="rounded-full bg-p px-1.5 text-[11px] leading-4 text-white num">{c}</span> : null}
+              {c ? <span className="min-w-4 rounded-full bg-accent-fill px-1.5 text-[11px] font-semibold leading-4 text-white num">{c}</span> : null}
             </span>
           </button>
         );

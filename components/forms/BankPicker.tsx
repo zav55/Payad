@@ -18,7 +18,7 @@ export function BankPicker({ value, onChange }: { value?: string; onChange: (id:
       </label>
       <div className="grid grid-cols-4 gap-2">
         {shown.map((b) => (
-          <button key={b.id} onClick={() => onChange(b.id)} aria-pressed={value === b.id} className={cx("flex flex-col items-center gap-1.5 rounded-xl p-2", value === b.id ? "bg-surface-2 ring-2 ring-p" : "active:bg-surface-2")}>
+          <button key={b.id} onClick={() => onChange(b.id)} aria-pressed={value === b.id} className={cx("flex flex-col items-center gap-1.5 rounded-xl p-2", value === b.id ? "bg-surface-2 ring-2 ring-accent" : "active:bg-surface-2")}>
             <BankMark bankId={b.id} size={40} />
             <span className="line-clamp-2 text-center text-[11px] leading-tight text-mute">{b.name}</span>
           </button>

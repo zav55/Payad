@@ -135,7 +135,7 @@ export default function HistoryScreen() {
                   <span className="num">{rs(sum)}</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-surface-2">
-                  <motion.div className="h-full rounded-full" style={{ background: bank?.color }} initial={{ width: 0 }} animate={{ width: `${(sum / max) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
+                  <motion.div className="h-full rounded-full" style={{ background: bank?.color }} initial={{ width: 0 }} animate={{ width: `${(sum / max) * 100}%` }} transition={{ type: "spring", bounce: 0, duration: 0.5 }} />
                 </div>
               </div>
             );
@@ -147,7 +147,7 @@ export default function HistoryScreen() {
         <SearchField value={q} onChange={setQ} placeholder="Search history" />
         <IconButton label="Filter" onClick={() => setFilterOpen(true)} className="relative">
           <SlidersHorizontal size={18} />
-          {nFilters > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-p2 text-[11px] font-bold text-[#04201d]">{nFilters}</span>}
+          {nFilters > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent-fill text-[11px] font-bold text-white">{nFilters}</span>}
         </IconButton>
       </div>
 

@@ -17,19 +17,20 @@ export function Banner({
   className?: string;
 }) {
   const tones = {
-    default: "bg-surface border-line text-ink",
-    warn: "bg-warn/10 border-warn/30 text-warn",
-    danger: "bg-danger/15 border-danger/40 text-[#ffd0da]",
-    brand: "bg-p/15 border-p/30 text-[#ddd3ff]",
+    default: "card text-ink [&_.banner-icon]:text-mute",
+    warn: "card text-ink [&_.banner-icon]:bg-yellow [&_.banner-icon]:text-black",
+    danger: "card text-ink [&_.banner-icon]:bg-danger-fill [&_.banner-icon]:text-white",
+    brand: "card text-ink [&_.banner-icon]:bg-accent-fill [&_.banner-icon]:text-white",
   };
   return (
     <motion.div
-      initial={{ opacity: 0, y: -8 }}
+      initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cx("flex items-center gap-3 rounded-2xl border px-4 py-3 text-[14px]", tones[tone], className)}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className={cx("flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[15px]", tones[tone], className)}
       role="status"
     >
-      {icon && <span className="shrink-0">{icon}</span>}
+      {icon && <span className="banner-icon grid h-8 w-8 shrink-0 place-items-center rounded-full [&_svg]:h-4 [&_svg]:w-4">{icon}</span>}
       <div className="flex-1">{children}</div>
       {action}
     </motion.div>

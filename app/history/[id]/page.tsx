@@ -50,7 +50,7 @@ export default function TransactionDetail() {
         </p>
         <div className="mt-3 flex gap-2">
           <SourceBadge source={h.source} />
-          {h.matched ? <Chip tone="ok">Matched ✓</Chip> : <Chip tone="warn">Not matched</Chip>}
+          {h.matched ? <Chip tone="ok">Matched</Chip> : <Chip tone="warn">Not matched</Chip>}
         </div>
       </section>
 

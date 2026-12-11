@@ -21,9 +21,9 @@ function ConfirmRow({ label, detail, on, onToggle }: { label: string; detail: st
       onClick={onToggle}
       role="checkbox"
       aria-checked={on}
-      className={cx("flex w-full items-center gap-3 rounded-row border p-4 text-left transition-colors", on ? "border-p2/50 bg-p2/10" : "border-line bg-surface")}
+      className={cx("flex w-full items-center gap-3 rounded-row border p-4 text-left transition-colors", on ? "border-accent/50 bg-accent/10" : "border-line bg-surface")}
     >
-      <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-full border-2", on ? "border-p2 bg-p2 text-[#04201d]" : "border-line")}>{on && <Check size={16} strokeWidth={3} />}</span>
+      <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-full border-2", on ? "border-accent bg-accent-fill text-white" : "border-line")}>{on && <Check size={16} strokeWidth={3} />}</span>
       <span className="flex-1">
         <span className="block text-[15px] font-medium">{label}</span>
         <span className="block text-[13px] text-mute">{detail}</span>
@@ -72,8 +72,8 @@ export default function Review() {
       </section>
 
       {isNew && (
-        <div className="mb-4 flex gap-3 rounded-row border border-danger/50 bg-danger/15 p-4 text-[#ffd0da]" role="alert">
-          <AlertTriangle size={22} className="mt-0.5 shrink-0 text-danger" />
+        <div className="mb-4 flex gap-3 rounded-row bg-danger-fill p-4 text-white" role="alert">
+          <AlertTriangle size={22} className="mt-0.5 shrink-0" />
           <div>
             <p className="text-[15px] font-semibold">New recipient: added {ago(rec.createdAt, NOW)}</p>
             <p className="mt-0.5 text-[13px]">Fraud often uses newly added payees. Call {rec.name} on a number you already know before sending.</p>
@@ -96,7 +96,7 @@ export default function Review() {
         <ConfirmRow label="Account is right" detail={`From •••• ${acc?.last4}`} on={ticks.account} onToggle={() => setTicks((x) => ({ ...x, account: !x.account }))} />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] space-y-1 border-t border-line/60 bg-bg/90 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] space-y-1 border-t border-line bg-bg/85 px-4 backdrop-blur-xl pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
         {locked ? (
           <p className="rounded-full bg-warn/10 py-3 text-center text-[14px] text-warn">
             <Lock size={14} className="mr-1 inline" /> New recipient. Unlocks in {Math.ceil(24 - hoursOld)}h.

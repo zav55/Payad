@@ -43,7 +43,7 @@ export default function AccountDetail() {
   const month = TODAY.slice(0, 7);
   const alertValue =
     a.alerts === "connected" ? (
-      <span className="text-ok">Connected ✓ · last alert {a.lastAlertAt ? hoursAgo(a.lastAlertAt) : "—"}</span>
+      <span className="text-ok">Connected · last alert {a.lastAlertAt ? hoursAgo(a.lastAlertAt) : "never"}</span>
     ) : a.alerts === "none" ? (
       <span>No email alerts at {bank?.name}</span>
     ) : (
@@ -83,7 +83,7 @@ export default function AccountDetail() {
       <Group title="Statements" className="mt-6">
         {a.statements.length === 0 && <p className="rounded-row bg-surface p-4 text-[14px] text-mute">No statements uploaded yet.</p>}
         {[...a.statements].reverse().map((m) => (
-          <Row key={m} icon={<FileSpreadsheet size={18} />} label={`${monthName(Number(m.slice(5)) - 1)} ${m.slice(0, 4)}`} value="Read ✓" />
+          <Row key={m} icon={<FileSpreadsheet size={18} />} label={`${monthName(Number(m.slice(5)) - 1)} ${m.slice(0, 4)}`} value="Read" />
         ))}
         <Button block variant="secondary" icon={<Upload size={16} />} onClick={() => file.current?.click()}>
           Upload statement

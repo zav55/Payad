@@ -57,7 +57,7 @@ export function AccountForm({ onSave, saveLabel = "Save account", initial }: { o
         </div>
       </Field>
       <p className="flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-[13px] text-mute">
-        <Lock size={16} className="shrink-0 text-p2" /> Payad never asks for your bank password, MPIN, OTP or card number.
+        <Lock size={16} className="shrink-0 text-accent" /> Payad never asks for your bank password, MPIN, OTP or card number.
       </p>
       <Button block size="lg" disabled={!ok} onClick={() => ok && onSave({ bankId: bankId!, title: title.trim(), last4, type, tags })}>
         {saveLabel}

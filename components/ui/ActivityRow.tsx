@@ -23,11 +23,11 @@ export function ActivityRow({
     <motion.button whileTap={{ scale: 0.985 }} onClick={onClick} className="flex w-full items-center gap-3 rounded-row bg-surface p-3 text-left">
       <span className="relative">
         <RecipientAvatar r={recipient} name={name} />
-        {!item.matched && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-surface bg-warn" aria-label="Not matched" />}
+        {!item.matched && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-surface bg-yellow" aria-label="Not matched" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-medium">{name}</span>
-        <span className="block text-[12px] text-mute">
+        <span className="block truncate text-[16px] font-medium tracking-[-0.01em]">{name}</span>
+        <span className="block text-[13px] text-mute">
           {fmtDay(item.at)} · {fmtTime(item.at)}
         </span>
         <span className="mt-1 flex flex-wrap gap-1">

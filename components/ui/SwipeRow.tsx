@@ -7,6 +7,8 @@ export interface SwipeAction {
   label: string;
   icon: React.ReactNode;
   color: string;
+  /** Text colour on the action; white unless the colour is light (yellow). */
+  ink?: string;
   onAction: () => void;
 }
 
@@ -21,15 +23,15 @@ export function SwipeRow({ children, left = [], right }: { children: React.React
   const leftOpacity = useTransform(x, [-width, -20, 0], [1, 0.3, 0]);
   const moved = useRef(false);
 
-  const close = () => animate(x, 0, { type: "spring", stiffness: 380, damping: 32 });
+  const close = () => animate(x, 0, { type: "spring", bounce: 0, duration: 0.35 });
 
   return (
     <div className="relative overflow-hidden rounded-row">
       {right && (
         <motion.button
-          style={{ opacity: rightOpacity, background: right.color }}
+          style={{ opacity: rightOpacity, background: right.color, color: right.ink ?? "#FFFFFF" }}
           onClick={right.onAction}
-          className="absolute inset-y-0 left-0 flex w-1/2 items-center gap-2 pl-5 text-[14px] font-semibold text-white"
+          className="absolute inset-y-0 left-0 flex w-1/2 items-center gap-2 pl-5 text-[14px] font-semibold"
         >
           {right.icon}
           {right.label}
@@ -44,8 +46,8 @@ export function SwipeRow({ children, left = [], right }: { children: React.React
                 close();
                 a.onAction();
               }}
-              className="flex w-20 flex-col items-center justify-center gap-1 text-[12px] font-semibold text-white"
-              style={{ background: a.color }}
+              className="flex w-20 flex-col items-center justify-center gap-1 text-[13px] font-semibold"
+              style={{ background: a.color, color: a.ink ?? "#FFFFFF" }}
             >
               {a.icon}
               {a.label}
@@ -64,7 +66,7 @@ export function SwipeRow({ children, left = [], right }: { children: React.React
             right.onAction();
             close();
           } else if (info.offset.x < -50 && width) {
-            animate(x, -width, { type: "spring", stiffness: 380, damping: 32 });
+            animate(x, -width, { type: "spring", bounce: 0, duration: 0.35 });
           } else close();
           setTimeout(() => (moved.current = false), 50);
         }}

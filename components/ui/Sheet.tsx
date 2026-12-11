@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "./cx";
-import { spring } from "./motion";
+import { exit, sheetSpring } from "./motion";
 
 interface SheetProps {
   open: boolean;
@@ -17,7 +17,7 @@ interface SheetProps {
   className?: string;
 }
 
-/** Bottom sheet: 28px top radius, closes with swipe down, ✕ or backdrop tap. */
+/** Bottom sheet: 28px top radius. Closes with a swipe down, the close button or a tap on the backdrop. */
 export function Sheet({ open, onClose, title, children, footer, full, className }: SheetProps) {
   const reduce = useReducedMotion();
 
@@ -40,10 +40,10 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center">
           <motion.div
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-[var(--scrim)]"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25 } }}
+            exit={{ opacity: 0, transition: exit }}
             onClick={onClose}
           />
           <motion.div
@@ -51,14 +51,14 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
             aria-modal="true"
             aria-label={typeof title === "string" ? title : undefined}
             className={cx(
-              "relative flex w-full max-w-[480px] flex-col rounded-t-sheet border-t border-line bg-bg",
+              "relative flex w-full max-w-[480px] flex-col rounded-t-sheet bg-bg shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.25)]",
               full ? "h-[94dvh]" : "max-h-[92dvh]",
               className,
             )}
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: "100%" }}
-            transition={spring}
+            exit={reduce ? { opacity: 0, transition: exit } : { y: "100%", transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }}
+            transition={reduce ? { duration: 0.2 } : sheetSpring}
             drag={reduce ? false : "y"}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.6 }}
@@ -68,14 +68,14 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
             }}
           >
             <div className="flex justify-center pt-2">
-              <span className="h-1 w-10 rounded-full bg-line" />
+              <span className="h-[5px] w-9 rounded-full bg-mute/40" />
             </div>
             <div className="relative flex items-center justify-center px-5 pb-2 pt-3">
-              {title && <h2 className="text-[16px] font-semibold">{title}</h2>}
+              {title && <h2 className="text-[17px] font-semibold tracking-[-0.01em]">{title}</h2>}
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="absolute right-4 top-2 grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-mute"
+                className="absolute right-4 top-2 grid h-9 w-9 place-items-center rounded-full bg-ink/[0.07] text-mute"
               >
                 <X size={16} />
               </button>
@@ -87,7 +87,7 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
               {children}
             </div>
             {footer && (
-              <div className="border-t border-line/60 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">{footer}</div>
+              <div className="border-t border-line px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">{footer}</div>
             )}
           </motion.div>
         </div>

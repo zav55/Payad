@@ -8,7 +8,7 @@ export interface Bank {
   name: string;
   short: string; // initials shown instead of a logo
   code: string; // 4-letter IBAN bank code
-  color: string; // card colour
+  color: string; // card colour, one of the inspiration 5 colours
   ink: string; // text colour on the card
   hasEmailAlerts: boolean;
 }

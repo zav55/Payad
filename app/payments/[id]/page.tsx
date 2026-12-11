@@ -55,7 +55,7 @@ export default function RuleDetail() {
         {next.length > 0 && (
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {next.map((d, i) => (
-              <span key={d} className={`rounded-full px-3 py-1.5 text-[13px] num ${i === 0 ? "bg-p/20 text-ink" : "bg-surface text-mute"}`}>
+              <span key={d} className={`rounded-full px-3 py-1.5 text-[13px] num ${i === 0 ? "bg-accent/20 text-ink" : "bg-surface text-mute"}`}>
                 {fmtDay(d)}
               </span>
             ))}

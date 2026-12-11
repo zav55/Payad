@@ -24,6 +24,12 @@ const MENU = [
   { href: "/settings", label: "Settings", Icon: Settings },
 ] as const;
 
+const BLOBS = [
+  { at: "30% 96%", r: "120%", delay: 0 },
+  { at: "92% 70%", r: "70%", delay: 0.05 },
+  { at: "10% 30%", r: "80%", delay: 0.1 },
+];
+
 export function useInboxCount() {
   const { state } = useStore();
   return state.tasks.filter((x) => ["draft_ready", "review", "waiting", "missed"].includes(x.status)).length;
@@ -59,17 +65,24 @@ export function BottomNav() {
 
   return (
     <>
-      {/* Blob reveal behind the open menu (inspiration 3), used sparingly. */}
+      {/* Blob reveal behind the open menu (inspiration 3): three black blobs grow from the nav and merge. */}
       <AnimatePresence>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-40 bg-[#05030a]/85"
-            initial={reduce ? { opacity: 0 } : { clipPath: "circle(0px at 25% 94%)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "circle(150% at 25% 94%)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "circle(0px at 25% 94%)" }}
-            transition={{ type: "spring", stiffness: 120, damping: 22 }}
-            onClick={() => setOpen(false)}
-          />
+          <motion.div className="fixed inset-0 z-40" onClick={() => setOpen(false)} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+            {reduce ? (
+              <motion.div className="absolute inset-0 bg-black/85" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
+            ) : (
+              BLOBS.map((b, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute inset-0 bg-black/90"
+                  initial={{ clipPath: `circle(0px at ${b.at})` }}
+                  animate={{ clipPath: `circle(${b.r} at ${b.at})` }}
+                  transition={{ type: "spring", bounce: 0, duration: 0.7, delay: b.delay }}
+                />
+              ))
+            )}
+          </motion.div>
         )}
       </AnimatePresence>
 
@@ -80,7 +93,7 @@ export function BottomNav() {
         <motion.div
           layout
           transition={spring}
-          className="glass overflow-hidden shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)]"
+          className="glass overflow-hidden shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]"
           style={{ borderRadius: open ? 28 : 999 }}
           onPointerDown={open ? undefined : startPress}
           onPointerUp={endPress}
@@ -95,17 +108,16 @@ export function BottomNav() {
               <motion.ul
                 key="menu"
                 className="w-[240px] p-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
+                initial={{ opacity: 0, filter: "blur(6px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)", transition: { duration: 0.22, delay: 0.06 } }}
+                exit={{ opacity: 0, filter: "blur(6px)", transition: { duration: 0.12 } }}
               >
                 {MENU.map(({ href, label, Icon }) => (
                   <li key={href}>
                     <Link
                       href={href}
                       onClick={() => setOpen(false)}
-                      className={cx("flex h-12 items-center gap-3 rounded-2xl px-3 text-[16px]", isActive(href) ? "bg-white/10 text-ink" : "text-ink/90")}
+                      className={cx("flex h-12 items-center gap-3 rounded-2xl px-3 text-[16px]", isActive(href) ? "bg-ink/[0.08] font-medium text-ink" : "text-ink")}
                     >
                       <Icon size={20} strokeWidth={1.75} />
                       <span className="flex-1">{L(label)}</span>
@@ -115,7 +127,13 @@ export function BottomNav() {
                 ))}
               </motion.ul>
             ) : (
-              <motion.div key="pill" className="flex items-center gap-1 p-1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <motion.div
+                key="pill"
+                className="flex items-center gap-1 p-1.5"
+                initial={{ opacity: 0, filter: "blur(6px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)", transition: { duration: 0.2, delay: 0.05 } }}
+                exit={{ opacity: 0, filter: "blur(6px)", transition: { duration: 0.1 } }}
+              >
                 {PILL.map(({ href, label, Icon }) => {
                   const active = isActive(href);
                   return (
@@ -130,10 +148,10 @@ export function BottomNav() {
                       onContextMenu={(e) => e.preventDefault()}
                       className="relative grid h-12 w-14 place-items-center rounded-full"
                     >
-                      {active && <motion.span layoutId="nav-active" transition={spring} className="absolute inset-0 rounded-full bg-white/10" />}
+                      {active && <motion.span layoutId="nav-active" transition={spring} className="absolute inset-0 rounded-full bg-ink/[0.08]" />}
                       <Icon size={22} strokeWidth={1.75} className={cx("relative", active ? "text-ink" : "text-mute")} />
                       {label === "Inbox" && count > 0 && (
-                        <span className="absolute right-2.5 top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-p2 px-1 text-[11px] font-bold text-[#04201d] num">{count}</span>
+                        <span className="absolute right-2.5 top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent-fill px-1 text-[11px] font-bold text-white num">{count}</span>
                       )}
                     </Link>
                   );
@@ -147,10 +165,11 @@ export function BottomNav() {
         </motion.div>
 
         <motion.button
-          whileTap={{ scale: 0.9 }}
+          whileTap={{ scale: 0.92 }}
+          transition={{ duration: 0.1 }}
           onClick={() => router.push("/agent")}
           aria-label={draftReady ? "Agent. A draft is ready" : "Agent"}
-          className={cx("grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-grad text-white shadow-[0_10px_30px_-8px_rgba(123,92,246,0.8)]", draftReady && "pulse")}
+          className={cx("grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent shadow-[0_10px_28px_-10px_rgba(12,90,252,0.7)]", draftReady && "pulse")}
         >
           <Sparkles size={24} strokeWidth={1.75} />
         </motion.button>

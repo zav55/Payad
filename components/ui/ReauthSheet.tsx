@@ -50,9 +50,9 @@ export function ReauthSheet() {
               disabled={stage !== "idle"}
               whileTap={{ scale: 0.94 }}
               aria-label="Confirm with fingerprint"
-              className={cx("relative grid h-28 w-28 place-items-center rounded-full border", stage === "ok" ? "border-p2 bg-p2/15 text-p2" : "border-line bg-surface text-ink")}
+              className={cx("relative grid h-28 w-28 place-items-center rounded-full border", stage === "ok" ? "border-accent bg-accent/15 text-accent" : "border-line bg-surface text-ink")}
             >
-              {stage === "scanning" && <motion.span className="absolute inset-0 rounded-full border-2 border-p" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1.35, opacity: 0 }} transition={{ repeat: Infinity, duration: 0.9 }} />}
+              {stage === "scanning" && <motion.span className="absolute inset-0 rounded-full border-2 border-accent" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1.35, opacity: 0 }} transition={{ repeat: Infinity, duration: 0.9 }} />}
               <AnimatePresence mode="wait">
                 {stage === "ok" ? (
                   <motion.span key="ok" initial={{ scale: 0 }} animate={{ scale: 1 }}>
@@ -74,7 +74,7 @@ export function ReauthSheet() {
           <>
             <div className="mb-6 flex gap-3" aria-label={`${pin.length} of 6 digits`}>
               {Array.from({ length: 6 }).map((_, i) => (
-                <span key={i} className={cx("h-3.5 w-3.5 rounded-full", i < pin.length ? "bg-p2" : "bg-line")} />
+                <span key={i} className={cx("h-3.5 w-3.5 rounded-full", i < pin.length ? "bg-accent-fill" : "bg-line")} />
               ))}
             </div>
             <div className="grid w-full max-w-[300px] grid-cols-3 gap-2">

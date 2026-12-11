@@ -17,20 +17,20 @@ export function Chip({
   className?: string;
 }) {
   const tones = {
-    default: "bg-surface-2 text-mute border-line",
-    warn: "bg-warn/10 text-warn border-warn/30",
-    danger: "bg-danger/10 text-danger border-danger/30",
-    ok: "bg-ok/10 text-ok border-ok/30",
-    brand: "bg-p/15 text-[#c4b5fd] border-p/30",
+    default: "bg-surface-2 text-mute",
+    warn: "bg-yellow/20 text-warn",
+    danger: "bg-danger/10 text-danger",
+    ok: "bg-ok/10 text-ok",
+    brand: "bg-accent/10 text-accent",
   };
   const El = onClick ? "button" : "span";
   return (
     <El
       onClick={onClick}
       className={cx(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[12px] font-medium",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-colors duration-150",
         onClick ? "h-9" : "h-6",
-        active ? "bg-ink text-bg border-ink" : tones[tone],
+        active ? "bg-inverse text-on-inverse" : tones[tone],
         className,
       )}
     >
@@ -44,8 +44,8 @@ export function AccountChip({ account }: { account?: Account }) {
   if (!account) return null;
   const bank = bankById(account.bankId);
   return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2 text-[12px] text-mute num">
-      <span className="h-2 w-2 rounded-full" style={{ background: bank?.color }} />
+    <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-surface-2 px-2 text-[12px] text-mute num">
+      <span className="h-2 w-2 rounded-full ring-1 ring-ink/15" style={{ background: bank?.color }} />
       {bank?.short} ••{account.last4}
     </span>
   );

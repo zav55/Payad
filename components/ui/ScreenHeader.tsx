@@ -36,8 +36,8 @@ export function ScreenHeader({
       </div>
       {large && (
         <div className="pt-1">
-          <h1 className="text-[28px] font-bold leading-tight">{title}</h1>
-          {sub && <p className="mt-0.5 text-[14px] text-mute">{sub}</p>}
+          <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.025em]">{title}</h1>
+          {sub && <p className="mt-0.5 text-[15px] text-mute">{sub}</p>}
         </div>
       )}
     </header>
@@ -46,9 +46,9 @@ export function ScreenHeader({
 
 export function SearchField({ value, onChange, placeholder = "Search", className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
   return (
-    <label className={cx("flex h-11 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-4", className)}>
+    <label className={cx("flex h-11 flex-1 items-center gap-2 rounded-full bg-ink/[0.06] px-4 transition-colors focus-within:bg-ink/[0.09]", className)}>
       <Search size={16} className="text-mute" />
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-mute" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-mute" />
       {value && (
         <button aria-label="Clear search" onClick={() => onChange("")} className="text-mute">
           <X size={16} />
@@ -72,4 +72,5 @@ export function Field({ label, children, hint, error }: { label: string; childre
   );
 }
 
-export const inputCls = "h-12 w-full rounded-row border border-line bg-surface px-4 text-[16px] outline-none placeholder:text-mute focus:border-p";
+export const inputCls =
+  "h-12 w-full rounded-row border border-line bg-surface px-4 text-[16px] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-mute focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_20%,transparent)]";

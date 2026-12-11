@@ -25,7 +25,7 @@ function Burst({ i, n, children }: { i: number; n: number; children: React.React
       initial={{ x: "-50%", y: "-50%", scale: 0.2, opacity: 0 }}
       animate={{ x: `calc(-50% + ${x}px)`, y: `calc(-50% + ${y}px)`, scale: 1, opacity: 1, rotate: r }}
       exit={{ x: "-50%", y: "-50%", scale: 0.2, opacity: 0 }}
-      transition={{ type: "spring", stiffness: 140, damping: 11, mass: 0.8, delay: d }}
+      transition={{ type: "spring", bounce: 0.3, duration: 0.9, delay: d }}
     >
       <motion.div animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 3 + (i % 3), ease: "easeInOut" }}>
         {children}
@@ -57,21 +57,18 @@ export default function Splash() {
   };
 
   const bubbles = [
-    ...PEOPLE.map((p) => <Avatar key={p} name={p} size={44} className="shadow-lg" />),
+    ...PEOPLE.map((p) => <Avatar key={p} name={p} size={44} className="shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)]" />),
     ...BANKS.slice(0, 6).map((b) => <BankMark key={b.id} bankId={b.id} size={40} />),
   ];
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-[480px] flex-col overflow-hidden px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-[calc(16px+env(safe-area-inset-top))]">
-      {/* soft background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, rgba(123,92,246,0.55), transparent 60%)" }} />
-
       <div className="relative flex justify-end">
-        <div className="flex rounded-full border border-line bg-surface p-1 text-[14px]" role="group" aria-label="Language">
-          <button onClick={() => actions.setLang("ur")} aria-pressed={ur} className={cx("h-9 rounded-full px-4 font-urdu", ur ? "bg-surface-2 text-ink" : "text-mute")} lang="ur">
+        <div className="flex rounded-full bg-ink/[0.06] p-[3px] text-[14px]" role="group" aria-label="Language">
+          <button onClick={() => actions.setLang("ur")} aria-pressed={ur} className={cx("h-9 rounded-full px-4 font-urdu text-[18px] leading-[1.9] transition-colors", ur ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:bg-line" : "text-mute")} lang="ur">
             اردو
           </button>
-          <button onClick={() => actions.setLang("en")} aria-pressed={!ur} className={cx("h-9 rounded-full px-4", !ur ? "bg-surface-2 text-ink" : "text-mute")}>
+          <button onClick={() => actions.setLang("en")} aria-pressed={!ur} className={cx("h-9 rounded-full px-4 font-medium transition-colors", !ur ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:bg-line" : "text-mute")}>
             English
           </button>
         </div>
@@ -89,24 +86,29 @@ export default function Splash() {
             onPointerLeave={() => pressed && up()}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setRevealed(true)}
             animate={{ scale: pressed ? 0.96 : revealed ? 0.62 : 1, y: revealed ? -10 : 0 }}
-            transition={{ type: "spring", stiffness: 380, damping: 20 }}
+            transition={{ type: "spring", bounce: pressed ? 0 : 0.25, duration: 0.5 }}
             className="absolute inset-0 rounded-full"
             style={{
-              background: "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0.04) 45%, rgba(123,92,246,0.10) 70%), rgba(30,23,48,0.35)",
-              boxShadow: "inset 0 2px 18px rgba(255,255,255,0.25), inset 0 -18px 40px rgba(34,211,238,0.25), 0 30px 80px -20px rgba(123,92,246,0.6)",
-              backdropFilter: "blur(12px) saturate(160%)",
-              WebkitBackdropFilter: "blur(12px) saturate(160%)",
-              border: "1px solid rgba(255,255,255,0.18)",
+              background: "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 42%, rgba(255,255,255,0.02) 70%)",
+              boxShadow:
+                "inset 0 1px 1px rgba(255,255,255,0.9), inset 0 -10px 24px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(255,255,255,0.35), 0 24px 60px -24px rgba(0,0,0,0.35)",
+              backdropFilter: "blur(6px) saturate(180%)",
+              WebkitBackdropFilter: "blur(6px) saturate(180%)",
             }}
           >
-            {/* iridescent rim */}
+            {/* Chromatic rim, as the lens edge in inspiration 4: blue with red and yellow fringes. */}
             <motion.span
-              className="pointer-events-none absolute inset-[-2px] rounded-full opacity-80"
-              style={{ background: "conic-gradient(from 200deg, transparent 0 40%, #7b5cf6 55%, #22d3ee 65%, transparent 80%)", filter: "blur(6px)", mask: "radial-gradient(circle, transparent 64%, #000 66%)", WebkitMask: "radial-gradient(circle, transparent 64%, #000 66%)" }}
-              animate={reduce ? undefined : { rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+              className="pointer-events-none absolute inset-0 rounded-full"
+              style={{
+                background: "conic-gradient(from 120deg, transparent 0 18%, #1877FC 30%, #0C5AFC 42%, transparent 52%, transparent 70%, #E8332A 76%, #FCBA00 82%, transparent 90%)",
+                filter: "blur(5px)",
+                mask: "radial-gradient(circle, transparent 66%, #000 69%, #000 74%, transparent 78%)",
+                WebkitMask: "radial-gradient(circle, transparent 66%, #000 69%, #000 74%, transparent 78%)",
+              }}
+              animate={reduce ? undefined : { rotate: pressed ? 200 : 360 }}
+              transition={reduce ? undefined : { repeat: Infinity, duration: pressed ? 2.5 : 10, ease: "linear" }}
             />
-            <span className="relative block text-[30px] font-bold tracking-tight text-white/90">{revealed ? "" : "Payad"}</span>
+            <span className="relative block text-[30px] font-semibold tracking-[-0.03em] text-ink">{revealed ? "" : "Payad"}</span>
           </motion.button>
         </div>
 
@@ -114,16 +116,16 @@ export default function Splash() {
           <AnimatePresence mode="wait">
             {revealed ? (
               <motion.div key="hello" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-                <h1 className={cx("text-[30px] font-bold", ur && "urdu")} lang={ur ? "ur" : undefined}>
+                <h1 className={cx("text-[30px] font-semibold tracking-[-0.025em]", ur && "urdu")} lang={ur ? "ur" : undefined}>
                   {t(state.lang, "Meet Payad.")}
                 </h1>
                 <p className="mt-1 text-[17px] text-mute" lang={ur ? "ur" : undefined}>
                   {ur ? "آپ کے payments، یاد رکھے گا۔" : "Aap ke payments, yaad rakhe ga."}
                 </p>
-                <p className="mt-1 text-[13px] text-mute/80">{ur ? "Your payments, remembered." : "آپ کے payments، یاد رکھے گا۔"}</p>
+                <p className="mt-1 text-[13px] text-mute">{ur ? "Your payments, remembered." : "آپ کے payments، یاد رکھے گا۔"}</p>
               </motion.div>
             ) : (
-              <motion.p key="hint" className="text-[15px] text-mute" initial={{ opacity: 0 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 2.4 }} lang={ur ? "ur" : undefined}>
+              <motion.p key="hint" className="text-[15px] text-mute" initial={{ opacity: 0 }} animate={reduce ? { opacity: 1 } : { opacity: [0.45, 1, 0.45] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }} lang={ur ? "ur" : undefined}>
                 {t(state.lang, "Press and hold")}
               </motion.p>
             )}
@@ -132,10 +134,10 @@ export default function Splash() {
       </div>
 
       <div className="relative space-y-3">
-        <Button block size="lg" onClick={() => router.push("/sign-in")}>
+        <Button block size="lg" variant="inverse" onClick={() => router.push("/sign-in")}>
           {t(state.lang, "Continue")}
         </Button>
-        <p className="text-center text-[12px] text-mute">Payad never sends money. You send it from your own bank app.</p>
+        <p className="text-center text-[13px] text-mute">Payad never sends money. You send it from your own bank app.</p>
       </div>
     </main>
   );

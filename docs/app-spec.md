@@ -14,7 +14,7 @@ Look and motion: see `docs/design.md`.
 | Inbox | Drafts and tasks waiting on him | count of items needing action |
 | Payments | Saved payment rules | none |
 | History | All past payments across banks | none |
-| Round button (gradient) | **Agent**: tell Payad a payment in Urdu or English | pulses when a draft is ready |
+| Round blue button | **Agent**: tell Payad a payment in Urdu or English | pulses when a draft is ready |
 
 - **Long-press or swipe up on the pill:** expands into a glass menu (inspiration 2): Home, Inbox, Payments, History, Recipients, Accounts, Settings.
 - **Long-press the avatar** (top right on Home) opens the switcher (inspiration 6): his businesses plus a personal profile, and the agent mode: **Active**, **Quiet** (reminders only, no calls) or **Paused** (freeze everything).
@@ -47,7 +47,7 @@ Look and motion: see `docs/design.md`.
 
 Top: greeting with his name, date (Gregorian, with Islamic date small), avatar (long-press: switcher).
 
-1. **Today card** (large, gradient edge): "3 payments due today · Rs 4,20,000". Button: **Open Inbox**. If nothing due: "Nothing due today. Next: Ali Raza, Fri 5th."
+1. **Today card** (large white card under the black top panel): "3 payments due today · Rs 4,20,000". Button: **Open Inbox**. If nothing due: "Nothing due today. Next: Ali Raza, Fri 5th."
 2. **Alert strip** (only when needed): "1 draft over Rs 1 lakh needs your review" → opens it. "Missed yesterday: Electricity bill" → opens it. Swipe to dismiss for today.
 3. **Accounts carousel** (inspiration 5 cards): one card per bank account, coloured per bank, shows bank, title, •••• last 4, Business/Personal chip, and **"Paid this month: Rs X"** (from history; we never show balances because we don't have them). Swipe sideways. Tap: Account detail. Last card: **+ Add account**.
 4. **Quick actions** (2 pill buttons under the cards, inspiration 5 "Withdraw/Deposit" style): **New payment** (opens Agent), **Add recipient**.

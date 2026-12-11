@@ -125,7 +125,7 @@ export default function Agent() {
         back
         title={
           <span className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-grad">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-accent-fill text-on-accent">
               <Sparkles size={14} />
             </span>
             Payad
@@ -151,7 +151,7 @@ export default function Agent() {
       <div className="flex-1 space-y-3 overflow-y-auto pb-4 pt-2">
         {empty && (
           <div className="flex flex-col items-center pt-14 text-center">
-            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-20 w-20 place-items-center rounded-full bg-grad shadow-[0_20px_60px_-15px_rgba(123,92,246,0.8)]">
+            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-20 w-20 place-items-center rounded-full bg-accent-fill text-on-accent shadow-[0_20px_60px_-15px_rgba(123,92,246,0.8)]">
               <Sparkles size={34} />
             </motion.div>
             <h1 className="mt-5 text-[22px] font-bold">{historyMode ? "Ask about your payments" : "Tell me a payment"}</h1>
@@ -171,7 +171,7 @@ export default function Agent() {
             <motion.div key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={cx("flex", m.from === "me" ? "justify-end" : "justify-start")}>
               {"text" in m && (
                 <div className={cx("max-w-[82%]", m.from === "me" ? "" : "space-y-2")}>
-                  <p className={cx("rounded-3xl px-4 py-2.5 text-[15px]", m.from === "me" ? "rounded-br-lg bg-p text-white" : "rounded-bl-lg bg-surface")}>{m.text}</p>
+                  <p className={cx("rounded-3xl px-4 py-2.5 text-[15px]", m.from === "me" ? "rounded-br-lg bg-accent-fill text-white" : "rounded-bl-lg bg-surface")}>{m.text}</p>
                   {"choices" in m && m.choices && (
                     <div className="flex flex-wrap gap-2">
                       {m.choices.map((c) => (
@@ -195,7 +195,7 @@ export default function Agent() {
               )}
               {"table" in m && (
                 <div className="w-full rounded-card bg-surface p-4">
-                  <p className="mb-2 text-[13px] font-medium uppercase tracking-wide text-mute">{m.title}</p>
+                  <p className="mb-2 text-[13px] font-medium text-mute">{m.title}</p>
                   <table className="w-full text-[14px]">
                     <tbody>
                       {m.table.map((r) => (
@@ -231,7 +231,7 @@ export default function Agent() {
           {recording ? (
             <div className="flex h-[52px] flex-1 items-center gap-1" aria-live="polite">
               {Array.from({ length: 22 }).map((_, i) => (
-                <motion.span key={i} className="w-1 rounded-full bg-p2" animate={{ height: [6, 10 + ((i * 7) % 18), 6] }} transition={{ repeat: Infinity, duration: 0.6, delay: i * 0.03 }} />
+                <motion.span key={i} className="w-1 rounded-full bg-accent-fill" animate={{ height: [6, 10 + ((i * 7) % 18), 6] }} transition={{ repeat: Infinity, duration: 0.6, delay: i * 0.03 }} />
               ))}
               <span className="ml-2 text-[13px] text-mute">Listening… release to send</span>
             </div>
@@ -253,7 +253,7 @@ export default function Agent() {
           )}
         </div>
         {text.trim() ? (
-          <motion.button whileTap={{ scale: 0.9 }} onClick={() => send(text)} aria-label="Send" className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-grad">
+          <motion.button whileTap={{ scale: 0.9 }} onClick={() => send(text)} aria-label="Send" className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent">
             <ArrowUp size={22} />
           </motion.button>
         ) : (
@@ -271,7 +271,7 @@ export default function Agent() {
             }}
             onPointerLeave={() => setRecording(false)}
             onContextMenu={(e) => e.preventDefault()}
-            className={cx("grid h-[52px] w-[52px] shrink-0 touch-none place-items-center rounded-full", recording ? "bg-danger text-white" : "bg-grad")}
+            className={cx("grid h-[52px] w-[52px] shrink-0 touch-none place-items-center rounded-full", recording ? "bg-danger-fill text-white" : "bg-accent-fill text-on-accent")}
           >
             <Mic size={22} />
           </motion.button>

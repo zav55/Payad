@@ -31,20 +31,20 @@ export const FORWARD_ADDRESS = "kamran.7f3k@in.payad.io";
 
 // Bank initials stand in for logos. Colours are flat and bright, one per bank.
 export const BANKS: Bank[] = [
-  { id: "meezan", name: "Meezan Bank", short: "MZ", code: "MEZN", color: "#8B5CF6", ink: "#ffffff", hasEmailAlerts: true },
-  { id: "hbl", name: "HBL", short: "HB", code: "HABB", color: "#14B8A6", ink: "#04201d", hasEmailAlerts: true },
-  { id: "ubl", name: "UBL", short: "UB", code: "UNIL", color: "#3B82F6", ink: "#ffffff", hasEmailAlerts: true },
-  { id: "mcb", name: "MCB Bank", short: "MC", code: "MUCB", color: "#FACC15", ink: "#231a00", hasEmailAlerts: false },
-  { id: "alfalah", name: "Bank Alfalah", short: "BA", code: "ALFH", color: "#F472B6", ink: "#2a0716", hasEmailAlerts: true },
-  { id: "allied", name: "Allied Bank", short: "AB", code: "ABPA", color: "#FB923C", ink: "#2a1202", hasEmailAlerts: true },
-  { id: "js", name: "JS Bank", short: "JS", code: "JSBL", color: "#F1F5F9", ink: "#111827", hasEmailAlerts: true },
-  { id: "bankislami", name: "BankIslami", short: "BI", code: "BKIP", color: "#4ADE80", ink: "#052e12", hasEmailAlerts: true },
-  { id: "faysal", name: "Faysal Bank", short: "FB", code: "FAYS", color: "#A3E635", ink: "#1a2e05", hasEmailAlerts: true },
-  { id: "askari", name: "Askari Bank", short: "AK", code: "ASCM", color: "#38BDF8", ink: "#03202e", hasEmailAlerts: true },
-  { id: "scb", name: "Standard Chartered", short: "SC", code: "SCBL", color: "#2DD4BF", ink: "#03201c", hasEmailAlerts: true },
-  { id: "habibmetro", name: "HabibMetro", short: "HM", code: "MPBL", color: "#E879F9", ink: "#2a0430", hasEmailAlerts: true },
-  { id: "bop", name: "Bank of Punjab", short: "BP", code: "BPUN", color: "#FDBA74", ink: "#2a1202", hasEmailAlerts: false },
-  { id: "nbp", name: "National Bank", short: "NB", code: "NBPA", color: "#86EFAC", ink: "#052e12", hasEmailAlerts: false },
+  { id: "meezan", name: "Meezan Bank", short: "MZ", code: "MEZN", color: "#FCBA00", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "hbl", name: "HBL", short: "HB", code: "HABB", color: "#FCF6F0", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "ubl", name: "UBL", short: "UB", code: "UNIL", color: "#1877FC", ink: "#FFFFFF", hasEmailAlerts: true },
+  { id: "mcb", name: "MCB Bank", short: "MC", code: "MUCB", color: "#0A0A0A", ink: "#FFFFFF", hasEmailAlerts: false },
+  { id: "alfalah", name: "Bank Alfalah", short: "BA", code: "ALFH", color: "#F7B6D2", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "allied", name: "Allied Bank", short: "AB", code: "ABPA", color: "#E8332A", ink: "#FFFFFF", hasEmailAlerts: true },
+  { id: "js", name: "JS Bank", short: "JS", code: "JSBL", color: "#FCF6F0", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "bankislami", name: "BankIslami", short: "BI", code: "BKIP", color: "#FCBA00", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "faysal", name: "Faysal Bank", short: "FB", code: "FAYS", color: "#1877FC", ink: "#FFFFFF", hasEmailAlerts: true },
+  { id: "askari", name: "Askari Bank", short: "AK", code: "ASCM", color: "#F7B6D2", ink: "#0A0A0A", hasEmailAlerts: true },
+  { id: "scb", name: "Standard Chartered", short: "SC", code: "SCBL", color: "#0A0A0A", ink: "#FFFFFF", hasEmailAlerts: true },
+  { id: "habibmetro", name: "HabibMetro", short: "HM", code: "MPBL", color: "#E8332A", ink: "#FFFFFF", hasEmailAlerts: true },
+  { id: "bop", name: "Bank of Punjab", short: "BP", code: "BPUN", color: "#FCBA00", ink: "#0A0A0A", hasEmailAlerts: false },
+  { id: "nbp", name: "National Bank", short: "NB", code: "NBPA", color: "#1877FC", ink: "#FFFFFF", hasEmailAlerts: false },
 ];
 
 export const bankById = (id?: string) => BANKS.find((b) => b.id === id);

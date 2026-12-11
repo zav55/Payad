@@ -24,7 +24,7 @@ Read `HANDOFF.md` first, then `docs/level-1.md` and `docs/product.md`. Update `H
 - ElevenLabs voice agent + Twilio for calls
 - Resend receiving for forwarded bank alert emails (needs a domain; see HANDOFF)
 - Sentry for errors
-- UI: dark purple theme, Inter, gradient buttons `--p:#7b5cf6`, `--p2:#22d3ee`. Urdu and English text; Urdu shown right-to-left where used.
+- UI: white and black themes that follow the phone setting, colours only from the reference videos (blue `#0C5AFC`/`#1877FC`, yellow `#FCBA00`, cream, pink, black, white), no gradients. Inter Variable, Noto Nastaliq Urdu. Tokens and rules in `docs/design.md`. Urdu and English text; Urdu shown right-to-left where used.
 
 ## Current phase: app and UI first, agents later
 

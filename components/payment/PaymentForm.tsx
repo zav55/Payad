@@ -100,7 +100,7 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
           onChange={chooseRecipient}
           options={state.recipients.map((r) => ({ value: r.id, label: r.name, sub: `${CATEGORY_LABEL[r.category]}${r.bankId ? ` · ${bankById(r.bankId)?.name}` : r.biller ? ` · ${r.biller}` : ""}`, leading: <RecipientAvatar r={r} size={32} /> }))}
           footer={
-            <button onClick={() => router.push("/recipients/new")} className="mt-1 flex h-11 w-full items-center gap-2 rounded-xl px-3 text-[15px] text-p2">
+            <button onClick={() => router.push("/recipients/new")} className="mt-1 flex h-11 w-full items-center gap-2 rounded-xl px-3 text-[15px] text-accent">
               <Plus size={18} /> Add new recipient
             </button>
           }
@@ -129,7 +129,7 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
           options={state.accounts.filter((a) => !a.archived).map((a) => ({ value: a.id, label: `${bankById(a.bankId)?.name} •••• ${a.last4}`, sub: `${a.title} · ${a.type === "business" ? "Business" : "Personal"}`, leading: <BankMark bankId={a.bankId} size={32} /> }))}
         />
       </ExpandRow>
-      {pickNote && acc && <p className="px-4 text-[12px] text-p2">{pickNote}</p>}
+      {pickNote && acc && <p className="px-4 text-[12px] text-accent">{pickNote}</p>}
 
       <Row
         icon={<Wallet size={18} />}
@@ -166,7 +166,7 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
             {sched.type === "weekly" && (
               <div className="grid grid-cols-7 gap-1">
                 {WEEKDAYS.map((w, i) => (
-                  <button key={w} onClick={() => setD((x) => ({ ...x, schedule: { type: "weekly", weekday: i } }))} className={`h-11 rounded-xl text-[13px] ${sched.weekday === i ? "bg-grad font-semibold text-white" : "bg-surface-2 text-mute"}`}>
+                  <button key={w} onClick={() => setD((x) => ({ ...x, schedule: { type: "weekly", weekday: i } }))} className={`h-11 rounded-xl text-[13px] ${sched.weekday === i ? "bg-accent-fill text-on-accent font-semibold text-white" : "bg-surface-2 text-mute"}`}>
                     {w}
                   </button>
                 ))}
@@ -175,11 +175,11 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
             {sched.type === "monthly" && (
               <div className="grid grid-cols-7 gap-1">
                 {Array.from({ length: 31 }, (_, i) => i + 1).map((n) => (
-                  <button key={n} onClick={() => setD((x) => ({ ...x, schedule: { type: "monthly", day: n } }))} className={`h-10 rounded-xl text-[14px] num ${sched.day === n ? "bg-grad font-semibold text-white" : "bg-surface-2 text-mute"}`}>
+                  <button key={n} onClick={() => setD((x) => ({ ...x, schedule: { type: "monthly", day: n } }))} className={`h-10 rounded-xl text-[14px] num ${sched.day === n ? "bg-accent-fill text-on-accent font-semibold text-white" : "bg-surface-2 text-mute"}`}>
                     {n}
                   </button>
                 ))}
-                <button onClick={() => setD((x) => ({ ...x, schedule: { type: "monthly", day: "last" } }))} className={`col-span-4 h-10 rounded-xl text-[13px] ${sched.day === "last" ? "bg-grad font-semibold text-white" : "bg-surface-2 text-mute"}`}>
+                <button onClick={() => setD((x) => ({ ...x, schedule: { type: "monthly", day: "last" } }))} className={`col-span-4 h-10 rounded-xl text-[13px] ${sched.day === "last" ? "bg-accent-fill text-on-accent font-semibold text-white" : "bg-surface-2 text-mute"}`}>
                   Last day
                 </button>
                 {typeof sched.day === "number" && sched.day > 28 && <p className="col-span-7 mt-1 text-[12px] text-mute">In shorter months we remind you on the last day.</p>}
@@ -214,7 +214,7 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
       </div>
 
       {/* Bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-line/60 bg-bg/90 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-line bg-bg/85 px-4 backdrop-blur-xl pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
         <SheetBar
           left={
             <Button

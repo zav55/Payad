@@ -109,9 +109,9 @@ export default function Inbox() {
                   )}
                   {tab === "done" && (
                     <>
-                      <CheckCircle2 size={14} className="text-p2" /> Sent {fmtTime(task.sentAt ?? "")}
+                      <CheckCircle2 size={14} className="text-accent" /> Sent {fmtTime(task.sentAt ?? "")}
                       <span className="flex-1" />
-                      {task.matched === "matched" ? <Chip tone="ok">Matched ✓</Chip> : <Chip tone="warn">Waiting for bank alert</Chip>}
+                      {task.matched === "matched" ? <Chip tone="ok">Matched</Chip> : <Chip tone="warn">Waiting for bank alert</Chip>}
                     </>
                   )}
                 </div>

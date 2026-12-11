@@ -23,7 +23,7 @@ function Clock({ value }: { value: string }) {
   const hourAngle = (h % 12) * 30 + m * 0.5;
   return (
     <svg viewBox="0 0 100 100" className="h-[132px] w-[132px] shrink-0" aria-hidden>
-      <circle cx="50" cy="50" r="47" fill="var(--bg)" stroke="var(--line)" />
+      <circle cx="50" cy="50" r="47" fill="var(--surface-2)" />
       {Array.from({ length: 12 }).map((_, i) => (
         <line
           key={i}
@@ -37,8 +37,8 @@ function Clock({ value }: { value: string }) {
           opacity={0.6}
         />
       ))}
-      <line x1="50" y1="50" x2="50" y2="27" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" transform={`rotate(${hourAngle} 50 50)`} style={{ transition: "transform 0.4s cubic-bezier(.2,.8,.2,1)" }} />
-      <line x1="50" y1="50" x2="50" y2="16" stroke="var(--p2)" strokeWidth="2" strokeLinecap="round" transform={`rotate(${minAngle} 50 50)`} style={{ transition: "transform 0.4s cubic-bezier(.2,.8,.2,1)" }} />
+      <line x1="50" y1="50" x2="50" y2="27" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" transform={`rotate(${hourAngle} 50 50)`} style={{ transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)" }} />
+      <line x1="50" y1="50" x2="50" y2="16" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" transform={`rotate(${minAngle} 50 50)`} style={{ transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)" }} />
       <circle cx="50" cy="50" r="3" fill="var(--ink)" />
     </svg>
   );
@@ -69,7 +69,7 @@ export function TimeWheel({ value, onChange, step = 15 }: { value: string; onCha
 
   return (
     <div className="relative h-[200px] flex-1">
-      <div className="pointer-events-none absolute inset-x-0 top-[80px] h-10 rounded-xl bg-surface-2" />
+      <div className="pointer-events-none absolute inset-x-0 top-[80px] h-10 rounded-xl bg-ink/[0.06]" />
       <div
         ref={ref}
         onScroll={onScroll}
@@ -102,7 +102,7 @@ export function TimeWheel({ value, onChange, step = 15 }: { value: string; onCha
 /** Analog clock beside a scroll wheel. */
 export function ClockPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-bg/50 p-3">
+    <div className="flex items-center gap-3 rounded-2xl bg-ink/[0.03] p-3">
       <Clock value={value} />
       <TimeWheel value={value} onChange={onChange} />
     </div>
@@ -120,15 +120,15 @@ export function DateGrid({ value, onChange, min }: { value?: string; onChange: (
   const move = (d: number) => setView((v) => ({ y: v.m + d < 0 ? v.y - 1 : v.m + d > 11 ? v.y + 1 : v.y, m: (v.m + d + 12) % 12 }));
 
   return (
-    <div className="rounded-2xl bg-bg/50 p-3">
+    <div className="rounded-2xl bg-ink/[0.03] p-3">
       <div className="mb-2 flex items-center justify-between">
-        <button aria-label="Previous month" onClick={() => move(-1)} className="grid h-9 w-9 place-items-center rounded-full bg-surface-2">
+        <button aria-label="Previous month" onClick={() => move(-1)} className="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.06]">
           <ChevronLeft size={16} />
         </button>
         <span className="text-[15px] font-medium">
           {monthName(view.m)} {view.y}
         </span>
-        <button aria-label="Next month" onClick={() => move(1)} className="grid h-9 w-9 place-items-center rounded-full bg-surface-2">
+        <button aria-label="Next month" onClick={() => move(1)} className="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.06]">
           <ChevronRight size={16} />
         </button>
       </div>
@@ -150,7 +150,7 @@ export function DateGrid({ value, onChange, min }: { value?: string; onChange: (
               onClick={() => onChange(iso)}
               className={cx(
                 "grid h-10 place-items-center rounded-full text-[14px] num",
-                sel ? "bg-grad font-semibold text-white" : "text-ink",
+                sel ? "bg-accent-fill font-semibold text-on-accent" : "text-ink",
                 disabled && "opacity-25",
               )}
             >
@@ -213,7 +213,7 @@ export function ListPicker({
               <span className="block text-[15px]">{o.label}</span>
               {o.sub && <span className="block text-[12px] text-mute">{o.sub}</span>}
             </span>
-            {isSel(o.value) && <Check size={18} className="text-p2" />}
+            {isSel(o.value) && <Check size={18} className="text-accent" />}
           </button>
         ))}
         {shown.length === 0 && <p className="px-3 py-4 text-center text-[14px] text-mute">Nothing matches “{q}”.</p>}

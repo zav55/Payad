@@ -12,18 +12,27 @@ Read this first, then `README.md` and `docs/`.
 
 ## App build (sample data)
 
-**Run it:** `npm install`, then `npm run dev` and open http://localhost:3000 on a phone-sized window. Checks: `npm run typecheck`, `npm run lint`, `npm test` (25 tests), `npm run build`. All four pass.
+**Run it:** `npm install`, then `npm run dev` and open http://localhost:3000 on a phone-sized window. Checks: `npm run typecheck`, `npm run lint`, `npm test` (54 tests), `npm run build`. All four pass.
 
 **Stack in use:** Next.js 16 (App Router, TypeScript strict), React 19, Tailwind v4, framer-motion, lucide-react, Inter + Noto Naskh Arabic (self-hosted via @fontsource), vitest.
 
 **Where things are:**
-- `app/globals.css`: design tokens from `docs/design.md` (colours, radii, gradient, glass, Urdu RTL, reduced motion).
+- `app/globals.css`: design tokens from `docs/design.md` (light and dark colours, radii, glass for the floating layer only, Urdu RTL, reduced motion and reduced transparency).
 - `components/ui/`: shared parts (Button, Chip, Row, Sheet, Segmented, Keypad, ClockPicker/TimeWheel/DateGrid, AccountCard + carousel, SwipeRow, ReadBackCard, ReauthSheet, SuccessScreen, Banner, Toaster, Skeleton, EmptyState).
 - `components/nav/`: floating pill nav, agent button, expanded menu, mode/business switcher.
 - `app/*`: one folder per screen. Splash `/`, `/sign-in`, `/setup` (8 steps, resumes), `/home`, `/inbox`, `/draft/[id]`, `/review/[id]`, `/payments` (+ `[id]`, `[id]/edit`, `new`), `/agent`, `/history` (+ `[id]`), `/recipients` (+ `new`, `[id]`), `/accounts` (+ `new`, `[id]`), `/settings` (+ `activity`), `/privacy`, `/terms`, `/system` (offline, errors, empty states preview), `error.tsx`, `not-found.tsx`.
 - `lib/store.tsx`: one React context holding all sample state and every action. **Every action writes an add-only audit entry**, mirroring the real audit log. Phase 4 swaps these actions for Supabase calls one by one; screens should not need to change much.
 - `lib/sample-data.ts`: owner Kamran Sheikh, Sheikh Traders + Kamran Textiles + personal, 5 accounts, 12 recipients, 11 saved payments, 5 tasks (one per inbox tab), generated history. **"Now" is fixed at Fri 11 Dec 2026 10:12** so screens look the same every run.
 - Logic with tests (`tests/`): Pakistani number grouping and amount in words EN/Urdu (`lib/format.ts`), PK IBAN check (`lib/iban.ts`), schedule dates (`lib/schedule.ts`), account auto-pick by tags (`lib/pick.ts`), high-value gate and 24h recipient lock (`lib/rules.ts`), CSV export (`lib/csv.ts`), agent preview parser (`lib/intake-preview.ts`).
+
+**Redesign (11 Dec 2026, second session):**
+- The purple and cyan gradient look is gone. Colours now come only from the inspiration videos: white and off-white, black and dark greys, blue `#0C5AFC` and `#1877FC`, yellow `#FCBA00`, cream, pink and red. Light and dark themes follow the phone setting; there is no in-app switch (Apple HIG).
+- Sources used: Apple HIG through dickwu/apple-design-skill (type scale, 44px targets, grouped lists, no app appearance switch, glass only on the floating layer), Emil Kowalski's apple-design skill on ui-skills.com (springs without overshoot, 100ms press feedback, interruptible motion, blur with scale), pbakaus/impeccable (craft floor, no eyebrows above headings, no gradient text, motion timings; its detector reports no findings on `app` and `components`), ui-ux-pro-max (fintech guidance: trust blue, no AI purple gradients), and shadcn/Material button emphasis levels. Penpot, tldraw, Bootstrap, the System Design Primer and Awesome Design Tools had nothing this UI pass needed.
+- Fonts: Inter Variable with optical sizing for Latin, Noto Nastaliq Urdu for Urdu (Naskh removed).
+- Buttons: six variants with fixed roles (`components/ui/Button.tsx`, table in `docs/design.md`).
+- Home now opens on a black top panel with the greeting, the cards and two pill buttons (inspiration 5). Lists are iOS grouped cards with hairline dividers. Toasts are black pills. The success screen is blue with our own flat characters.
+- Motion tokens in `components/ui/motion.ts`; screens fade in through `app/template.tsx`; the menu backdrop is three merging black blobs (inspiration 3).
+- `tests/contrast.test.ts` checks every text colour pair at 4.5:1 in both themes. The dark-mode blue `#1877FC` is for text and icons only; filled buttons use `#0C5AFC` because white on `#1877FC` is 4.1:1.
 
 **Simulated for now (replace in phase 4/5):**
 - Fingerprint/PIN sheet (`ReauthSheet`) always succeeds after a tap; phase 4 calls WebAuthn passkeys. Sign-in code, passkey, authenticator QR are UI only.
@@ -36,7 +45,7 @@ Read this first, then `README.md` and `docs/`.
 **Known gaps / not broken but worth knowing:**
 - Urdu: splash, nav, home and draft use `lib/i18n.ts`; the other screens are still English-only. Amount in words is shown in both.
 - No PWA service worker yet (manifest and icon only). Sentry not added yet.
-- Nothing from this build is committed yet.
+- All work is on branch `claude/app-ui-sample-data` (pushed). No pull request yet.
 
 ## Domain decision
 
@@ -56,6 +65,6 @@ Read this first, then `README.md` and `docs/`.
 
 - Read the docs before changing anything.
 - Keep it simple. No features beyond `docs/level-1.md` without asking.
-- UI: dark purple theme, Inter font, gradient buttons (`--p:#7b5cf6`, `--p2:#22d3ee`).
+- UI: white and black themes following the phone setting, colours only from the inspiration videos, no gradients. See `docs/design.md`.
 - AI is Claude Haiku 4.5. Amounts and accounts never come from AI output.
 - Never store bank passwords, MPIN, OTP or card numbers.

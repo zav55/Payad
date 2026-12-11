@@ -37,7 +37,7 @@ function Tick({ done, onClick, label }: { done: boolean; onClick: () => void; la
       onClick={onClick}
       aria-pressed={done}
       aria-label={label}
-      className={cx("flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium", done ? "border-p2/40 bg-p2/15 text-p2" : "border-line bg-surface-2 text-mute")}
+      className={cx("flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium", done ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface-2 text-mute")}
     >
       <Check size={14} /> Done
     </motion.button>
@@ -54,10 +54,10 @@ function Status({ ok, waiting, done }: { ok: boolean; waiting: string; done: str
 }
 
 const EMAIL_STEPS: Record<string, string> = {
-  meezan: "Meezan app → More → Alert settings → Email alerts → turn on for Funds transfer",
-  hbl: "HBL Mobile → Settings → Notifications → Email → turn on Transactions",
-  ubl: "UBL Digital → Profile → Alerts → enable Email for transfers",
-  alfalah: "Alfa app → Settings → Notification preferences → Email → On",
+  meezan: "Open the Meezan app. Tap More, then Alert settings, then Email alerts. Turn them on for Funds transfer.",
+  hbl: "Open HBL Mobile. Tap Settings, then Notifications, then Email. Turn on Transactions.",
+  ubl: "Open UBL Digital. Tap Profile, then Alerts. Turn on Email for transfers.",
+  alfalah: "Open the Alfa app. Tap Settings, then Notification preferences, then Email. Turn it on.",
 };
 
 export default function Setup() {
@@ -108,7 +108,7 @@ export default function Setup() {
         title="You're set."
         body="Payad will remind you before every payment."
         actions={
-          <Button block size="lg" className="!bg-white !bg-none !text-[#2a1f6b]" onClick={() => router.push("/home")}>
+          <Button block size="lg" className="!bg-yellow !text-black" onClick={() => router.push("/home")}>
             Go to Home
           </Button>
         }
@@ -133,7 +133,7 @@ export default function Setup() {
       )}
       <div className="mb-5 flex gap-1.5" aria-hidden>
         {TITLES.map((_, i) => (
-          <span key={i} className={cx("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-grad" : "bg-line")} />
+          <span key={i} className={cx("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-accent-fill text-on-accent" : "bg-line")} />
         ))}
       </div>
 
@@ -144,7 +144,7 @@ export default function Setup() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "circle(0% at 90% 10%)" }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "circle(150% at 90% 10%)" }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "circle(0% at 10% 90%)" }}
-          transition={{ type: "spring", stiffness: 140, damping: 24 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.6 }}
         >
           <h1 className="text-[26px] font-bold leading-tight">{TITLES[step]}</h1>
 
@@ -184,7 +184,7 @@ export default function Setup() {
                       {a.title} · {a.type === "business" ? "Business" : "Personal"}
                     </p>
                   </div>
-                  <Check size={18} className="text-p2" />
+                  <Check size={18} className="text-accent" />
                 </div>
               ))}
               <Button variant="secondary" block icon={<Plus size={18} />} onClick={() => setAddAcc(true)}>
@@ -239,9 +239,9 @@ export default function Setup() {
                       <p className="flex-1 text-[15px]">{bank?.name}</p>
                       {bank?.hasEmailAlerts !== false && <Tick done={st === "done"} label={`Email alerts on for ${bank?.name}`} onClick={() => setAlerts((x) => { const n = { ...x }; if (st === "done") delete n[b]; else n[b] = "done"; return n; })} />}
                     </div>
-                    <p className="mt-2 text-[13px] text-mute">{EMAIL_STEPS[b] ?? "Bank app → Settings → Alerts → Email → turn on for transfers"}</p>
-                    <button onClick={() => setAlerts((x) => ({ ...x, [b]: "none" }))} className={cx("mt-2 text-[13px]", st === "none" ? "text-warn" : "text-p2")}>
-                      {st === "none" ? "✓ No email alerts: we'll use statements instead" : "This bank has no email alerts"}
+                    <p className="mt-2 text-[13px] text-mute">{EMAIL_STEPS[b] ?? "Open your bank app. Tap Settings, then Alerts, then Email. Turn them on for transfers."}</p>
+                    <button onClick={() => setAlerts((x) => ({ ...x, [b]: "none" }))} className={cx("mt-2 text-[13px]", st === "none" ? "text-warn" : "text-accent")}>
+                      {st === "none" ? "No email alerts. Payad will use your statements instead." : "This bank has no email alerts"}
                     </button>
                   </div>
                 );
@@ -259,10 +259,10 @@ export default function Setup() {
               </div>
               <ol className="space-y-2">
                 {[
-                  "Open Gmail on a computer → Settings (gear) → See all settings",
-                  "Forwarding and POP/IMAP → Add a forwarding address → paste the address above",
+                  "Open Gmail on a computer. Click the gear icon, then See all settings.",
+                  "Open Forwarding and POP/IMAP. Click Add a forwarding address and paste the address above.",
                   "Gmail sends us a confirmation code. It appears below in a moment",
-                  "Make a filter: From your banks → Forward to your Payad address",
+                  "Make a filter for emails from your banks that forwards them to your Payad address.",
                 ].map((s, i) => (
                   <li key={i} className="flex gap-3 rounded-row bg-surface p-3">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-2 text-[13px] font-semibold num">{i + 1}</span>
@@ -272,7 +272,7 @@ export default function Setup() {
                       <div className="mt-2 h-16 rounded-xl border border-dashed border-line bg-bg/50 p-2">
                         <div className="h-2 w-1/2 rounded bg-line" />
                         <div className="mt-2 h-2 w-3/4 rounded bg-line/60" />
-                        <div className="mt-2 h-4 w-20 rounded bg-p/40" />
+                        <div className="mt-2 h-4 w-20 rounded bg-accent/40" />
                       </div>
                     </div>
                   </li>
@@ -283,7 +283,7 @@ export default function Setup() {
                   <p className="flex items-center gap-2 text-[15px]">
                     <Mail size={18} className="text-mute" /> Gmail confirmation
                   </p>
-                  <Status ok={gmail === "connected"} waiting="Waiting" done="Connected ✓" />
+                  <Status ok={gmail === "connected"} waiting="Waiting" done="Connected" />
                 </div>
                 <AnimatePresence>
                   {gmail !== "waiting" && (
@@ -327,7 +327,7 @@ export default function Setup() {
                   </Button>
                 </div>
                 <div className="mt-3">
-                  <Status ok={wa} waiting="Waiting for your hi" done="Connected ✓" />
+                  <Status ok={wa} waiting="Waiting for your hi" done="Connected" />
                 </div>
               </div>
               <div className="rounded-row bg-surface p-4">
@@ -348,7 +348,7 @@ export default function Setup() {
               {accounts.map((a) => {
                 const done = uploads.includes(a.id);
                 return (
-                  <label key={a.id} className={cx("flex cursor-pointer items-center gap-3 rounded-row border border-dashed p-3", done ? "border-p2/40 bg-p2/5" : "border-line bg-surface")}>
+                  <label key={a.id} className={cx("flex cursor-pointer items-center gap-3 rounded-row border border-dashed p-3", done ? "border-accent/40 bg-accent/5" : "border-line bg-surface")}>
                     <BankMark bankId={a.bankId} />
                     <div className="flex-1">
                       <p className="text-[15px]">
@@ -356,7 +356,7 @@ export default function Setup() {
                       </p>
                       <p className="text-[13px] text-mute">{done ? "Uploaded. We'll read it shortly." : "Drop or choose a PDF or Excel file"}</p>
                     </div>
-                    {done ? <Check className="text-p2" size={20} /> : <FileUp className="text-mute" size={20} />}
+                    {done ? <Check className="text-accent" size={20} /> : <FileUp className="text-mute" size={20} />}
                     <input
                       type="file"
                       accept=".pdf,.xls,.xlsx,.csv"

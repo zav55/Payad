@@ -39,7 +39,7 @@ export default function Recipients() {
         large
         sub={`${state.recipients.length} people, companies and bills`}
         right={
-          <IconButton label="Add recipient" onClick={() => router.push("/recipients/new")} className="!border-0 !bg-grad">
+          <IconButton label="Add recipient" onClick={() => router.push("/recipients/new")} tone="primary">
             <Plus size={20} />
           </IconButton>
         }

@@ -4,7 +4,15 @@ import type { Recipient } from "@/lib/types";
 import { cx } from "./cx";
 import { Lightbulb, CreditCard } from "lucide-react";
 
-const PALETTE = ["#7b5cf6", "#22d3ee", "#f472b6", "#f5b544", "#34d399", "#60a5fa", "#fb923c", "#a3e635"];
+/** Video 6 colours, each with its readable text colour. */
+const PALETTE: [string, string][] = [
+  ["#FCBA00", "#0A0A0A"],
+  ["#1877FC", "#FFFFFF"],
+  ["#F7B6D2", "#0A0A0A"],
+  ["#FCF6F0", "#0A0A0A"],
+  ["#0A0A0A", "#FFFFFF"],
+  ["#E8332A", "#FFFFFF"],
+];
 
 function hash(s: string) {
   let h = 0;
@@ -13,11 +21,11 @@ function hash(s: string) {
 }
 
 export function Avatar({ name, size = 44, color, className }: { name: string; size?: number; color?: string; className?: string }) {
-  const bg = color ?? PALETTE[hash(name) % PALETTE.length];
+  const [bg, ink] = color ? [color, "#0A0A0A"] : (PALETTE[hash(name) % PALETTE.length] ?? PALETTE[0]!);
   return (
     <span
-      className={cx("grid shrink-0 place-items-center rounded-full font-semibold text-[#0b0814]", className)}
-      style={{ width: size, height: size, background: bg, fontSize: size * 0.36 }}
+      className={cx("grid shrink-0 place-items-center rounded-full font-semibold ring-1 ring-inset ring-ink/15", className)}
+      style={{ width: size, height: size, background: bg, color: ink, fontSize: size * 0.36 }}
       aria-hidden
     >
       {initials(name)}
@@ -30,7 +38,7 @@ export function RecipientAvatar({ r, size = 44, name }: { r?: Recipient; size?: 
   if (r?.kind === "bill" || r?.kind === "card") {
     const Icon = r.kind === "bill" ? Lightbulb : CreditCard;
     return (
-      <span className="grid shrink-0 place-items-center rounded-full bg-surface-2 border border-line text-p2" style={{ width: size, height: size }}>
+      <span className="grid shrink-0 place-items-center rounded-full bg-surface-2 text-ink" style={{ width: size, height: size }}>
         <Icon size={size * 0.42} strokeWidth={1.75} />
       </span>
     );
@@ -43,8 +51,8 @@ export function BankMark({ bankId, size = 36 }: { bankId?: string; size?: number
   const b = bankById(bankId);
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-xl font-bold"
-      style={{ width: size, height: size, background: b?.color ?? "#2a2240", color: b?.ink ?? "#fff", fontSize: size * 0.36 }}
+      className="grid shrink-0 place-items-center rounded-xl font-bold ring-1 ring-inset ring-ink/10"
+      style={{ width: size, height: size, background: b?.color ?? "var(--surface-2)", color: b?.ink ?? "var(--ink)", fontSize: size * 0.36 }}
       aria-hidden
     >
       {b?.short ?? "?"}

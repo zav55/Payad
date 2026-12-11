@@ -33,7 +33,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
       onClick={copy}
       className={cx(
         "flex h-12 items-center justify-center gap-2 rounded-2xl border px-3 text-[14px] font-medium transition-colors",
-        done ? "border-p2/50 bg-p2/10 text-p2" : "border-line bg-surface text-ink",
+        done ? "border-accent/50 bg-accent/10 text-accent" : "border-line bg-surface text-ink",
         className,
       )}
     >

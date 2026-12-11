@@ -57,7 +57,7 @@ export default function Draft() {
               <Button block size="lg" variant="outline" className="!border-white/40 !text-white" icon={<Camera size={18} />} onClick={() => fileRef.current?.click()}>
                 Add receipt
               </Button>
-              <Button block size="lg" className="!bg-white !bg-none !text-[#2a1f6b]" onClick={() => router.push("/inbox")}>
+              <Button block size="lg" className="!bg-yellow !text-black" onClick={() => router.push("/inbox")}>
                 Done
               </Button>
             </>
@@ -97,8 +97,8 @@ export default function Draft() {
         <CopyButton text={tk.reference} label={L("Copy reference")} />
       </div>
 
-      <div className="mt-4 flex gap-3 rounded-row border border-p/30 bg-p/10 p-4 text-[15px]">
-        <Smartphone size={20} className="mt-0.5 shrink-0 text-p2" />
+      <div className="mt-4 flex gap-3 rounded-row border border-accent/30 bg-accent/10 p-4 text-[15px]">
+        <Smartphone size={20} className="mt-0.5 shrink-0 text-accent" />
         <p>{sendSteps(acc, rec)}</p>
       </div>
       <p className="mt-2 px-1 text-[12px] text-mute">Payad never sends money and never asks for your OTP. You send it yourself.</p>
@@ -126,7 +126,7 @@ export default function Draft() {
       {receiptInput}
 
       {/* Bottom bar (inspiration 1 layout) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-line/60 bg-bg/90 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-line bg-bg/85 px-4 backdrop-blur-xl pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
         {closed ? (
           <p className="py-3 text-center text-[15px] text-mute">This payment is already {tk.status === "done" ? "marked as sent" : "skipped"}.</p>
         ) : (

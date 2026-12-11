@@ -30,7 +30,7 @@ export default function Accounts() {
         large
         sub={`${accounts.length} accounts · ${rs(total)} paid out this month`}
         right={
-          <IconButton label="Add account" onClick={() => router.push("/accounts/new")} className="!border-0 !bg-grad">
+          <IconButton label="Add account" onClick={() => router.push("/accounts/new")} tone="primary">
             <Plus size={20} />
           </IconButton>
         }
@@ -41,7 +41,7 @@ export default function Accounts() {
           <motion.div
             key={a.id}
             layout={!reduce}
-            transition={{ type: "spring", stiffness: 300, damping: 30, delay: spread ? i * 0.03 : 0 }}
+            transition={{ type: "spring", bounce: 0, duration: 0.45, delay: spread ? i * 0.03 : 0 }}
             style={{ marginTop: i === 0 ? 0 : spread ? 12 : -132, zIndex: i, position: "relative" }}
             initial={reduce ? false : { y: 30, opacity: 0, rotate: i % 2 ? 2 : -2 }}
             animate={{ y: 0, opacity: 1, rotate: 0 }}

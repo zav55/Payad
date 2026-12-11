@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import { fmtTime, rs } from "@/lib/format";
 import { describeScheduleLong } from "@/lib/schedule";
 import { bankById, HIGH_VALUE } from "@/lib/sample-data";
@@ -25,15 +25,19 @@ export function readBackSentence(p: Proposal): string {
 /** Read-back card: nothing saves until the owner taps Save. */
 export function ReadBackCard({ p, onSave, onChange, saved }: { p: Proposal; onSave: () => void; onChange: () => void; saved?: boolean }) {
   return (
-    <div className="grad-edge rounded-card p-4">
-      <p className="mb-1 flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-wide text-p2">
-        <ShieldCheck size={14} /> Check before saving
-      </p>
+    <div className="card rounded-card p-4">
+      <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-semibold">
+        <ShieldCheck size={16} className="text-accent" /> Check before saving
+      </h3>
       <p className="text-[16px] leading-relaxed">{readBackSentence(p)}</p>
       {p.pickedNote && <p className="mt-2 text-[13px] text-mute">{p.pickedNote}</p>}
-      {p.amount > HIGH_VALUE && <p className="mt-2 text-[13px] text-warn">Over Rs 1 lakh: each time it&apos;s due, you&apos;ll review it in the app with your fingerprint.</p>}
+      {p.amount > HIGH_VALUE && (
+        <p className="mt-2 text-[13px] text-warn">This is over Rs 1 lakh. Each time it&apos;s due, you&apos;ll review it in the app with your fingerprint.</p>
+      )}
       {saved ? (
-        <p className="mt-4 rounded-full bg-ok/10 py-2.5 text-center text-[14px] font-medium text-ok">Saved ✓</p>
+        <p className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-ok/10 py-2.5 text-[15px] font-medium text-ok">
+          <Check size={16} strokeWidth={2.5} /> Saved
+        </p>
       ) : (
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Button variant="secondary" onClick={onChange}>

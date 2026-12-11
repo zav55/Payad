@@ -22,7 +22,7 @@ function Dots({ step }: { step: Step }) {
   return (
     <div className="flex gap-1.5" aria-label={`Step ${i + 1} of 4`}>
       {STEPS.map((s, j) => (
-        <span key={s} className={cx("h-1.5 rounded-full transition-all", j === i ? "w-6 bg-p2" : j < i ? "w-1.5 bg-p" : "w-1.5 bg-line")} />
+        <span key={s} className={cx("h-1.5 rounded-full transition-all", j === i ? "w-6 bg-accent-fill" : j < i ? "w-1.5 bg-accent-fill" : "w-1.5 bg-line")} />
       ))}
     </div>
   );
@@ -44,7 +44,7 @@ function CodeBoxes({ value, onChange, autoFocus }: { value: string; onChange: (v
       />
       <div className="grid grid-cols-6 gap-2">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className={cx("grid h-14 place-items-center rounded-2xl border text-[24px] font-semibold num", i === value.length ? "border-p bg-surface-2" : "border-line bg-surface")}>
+          <div key={i} className={cx("grid h-14 place-items-center rounded-2xl border text-[24px] font-semibold num", i === value.length ? "border-accent bg-surface-2" : "border-line bg-surface")}>
             {value[i] ?? ""}
           </div>
         ))}
@@ -69,7 +69,7 @@ function FakeQr() {
         const r = Math.floor(i / n);
         const c = i % n;
         if (finder(r, c)) return null;
-        return on ? <rect key={i} x={c} y={r} width="1" height="1" fill="#0b0814" /> : null;
+        return on ? <rect key={i} x={c} y={r} width="1" height="1" fill="#0A0A0A" /> : null;
       })}
       {[
         [0, 0],
@@ -77,9 +77,9 @@ function FakeQr() {
         [n - 7, 0],
       ].map(([r, c]) => (
         <g key={`${r}-${c}`}>
-          <rect x={c! } y={r!} width="7" height="7" fill="#0b0814" />
+          <rect x={c! } y={r!} width="7" height="7" fill="#0A0A0A" />
           <rect x={c! + 1} y={r! + 1} width="5" height="5" fill="#fff" />
-          <rect x={c! + 2} y={r! + 2} width="3" height="3" fill="#0b0814" />
+          <rect x={c! + 2} y={r! + 2} width="3" height="3" fill="#0A0A0A" />
         </g>
       ))}
     </svg>
@@ -134,13 +134,13 @@ export default function SignIn() {
     <Screen nav={false} className="flex flex-col">
       <ScreenHeader back={step === "phone" ? "/" : undefined} right={<Dots step={step} />} />
       <AnimatePresence mode="wait">
-        <motion.section key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ type: "spring", stiffness: 380, damping: 32 }} className="flex flex-1 flex-col pt-4">
+        <motion.section key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ type: "spring", bounce: 0, duration: 0.4 }} className="flex flex-1 flex-col pt-4">
           {step === "phone" && (
             <>
-              <Smartphone className="mb-4 text-p2" size={32} strokeWidth={1.5} />
+              <Smartphone className="mb-4 text-accent" size={32} strokeWidth={1.5} />
               <h1 className="text-[28px] font-bold">Your phone number</h1>
               <p className="mt-1 text-[15px] text-mute">We&apos;ll send a 6-digit code by SMS.</p>
-              <div className="mt-6 flex h-14 items-center rounded-row border border-line bg-surface focus-within:border-p">
+              <div className="mt-6 flex h-14 items-center rounded-row border border-line bg-surface focus-within:border-accent">
                 <span className="flex h-full items-center whitespace-nowrap border-r border-line px-4 text-[17px] text-mute num">🇵🇰 +92</span>
                 <input inputMode="tel" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(e.target.value)} aria-label="Phone number" className="h-full flex-1 bg-transparent px-4 text-[18px] outline-none num" placeholder="300 1234567" />
               </div>
@@ -185,7 +185,7 @@ export default function SignIn() {
               <p className="mt-1 text-[15px] text-mute">Create a passkey on this phone. Next time you sign in with your fingerprint or face. No password to remember.</p>
               <div className="flex flex-1 items-center justify-center">
                 <motion.div
-                  className={cx("grid h-36 w-36 place-items-center rounded-full border", pk === "done" ? "border-p2 bg-p2/10 text-p2" : "border-line bg-surface text-ink")}
+                  className={cx("grid h-36 w-36 place-items-center rounded-full border", pk === "done" ? "border-accent bg-accent/10 text-accent" : "border-line bg-surface text-ink")}
                   animate={pk === "busy" ? { scale: [1, 1.05, 1] } : { scale: 1 }}
                   transition={{ repeat: pk === "busy" ? Infinity : 0, duration: 0.9 }}
                 >

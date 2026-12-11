@@ -87,7 +87,7 @@ export default function Payments() {
         large
         sub="Saved payments Payad reminds you about"
         right={
-          <IconButton label="New payment" onClick={() => setAddOpen(true)} className="!bg-grad !border-0">
+          <IconButton label="New payment" onClick={() => setAddOpen(true)} tone="primary">
             <Plus size={20} />
           </IconButton>
         }
@@ -96,7 +96,7 @@ export default function Payments() {
         <SearchField value={q} onChange={setQ} placeholder="Search payments" />
         <IconButton label="Filter" onClick={() => setFilterOpen(true)} className="relative">
           <SlidersHorizontal size={18} />
-          {nFilters > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-p2 text-[11px] font-bold text-[#04201d]">{nFilters}</span>}
+          {nFilters > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent-fill text-[11px] font-bold text-white">{nFilters}</span>}
         </IconButton>
       </div>
       <p className="mt-3 px-1 text-[12px] text-mute">Swipe left to pause or delete. Swipe right to make a draft now.</p>
@@ -105,7 +105,7 @@ export default function Payments() {
         (s) =>
           s.rules.length > 0 && (
             <section key={s.title} className="mt-5">
-              <h2 className="mb-2 px-1 text-[13px] font-medium uppercase tracking-wide text-mute">{s.title}</h2>
+              <h2 className="mb-2 px-4 text-[13px] font-medium text-mute">{s.title}</h2>
               <div className="space-y-2">
                 {s.rules.map(({ r, next }) => {
                   const rec = recipient(r.recipientId);
@@ -117,7 +117,7 @@ export default function Payments() {
                           ? {
                               label: "Make draft now",
                               icon: <Zap size={18} />,
-                              color: "var(--p)",
+                              color: "var(--accent-fill)",
                               onAction: () => {
                                 const id = actions.makeDraftNow(r.id);
                                 router.push(r.amount > state.settings.threshold ? `/review/${id}` : `/draft/${id}`);
@@ -126,8 +126,8 @@ export default function Payments() {
                           : undefined
                       }
                       left={[
-                        { label: r.status === "active" ? "Pause" : "Resume", icon: r.status === "active" ? <Pause size={18} /> : <Play size={18} />, color: "#8a6a1f", onAction: () => actions.toggleRule(r.id) },
-                        { label: "Delete", icon: <Trash2 size={18} />, color: "var(--danger)", onAction: () => router.push(`/payments/${r.id}?delete=1`) },
+                        { label: r.status === "active" ? "Pause" : "Resume", icon: r.status === "active" ? <Pause size={18} /> : <Play size={18} />, color: "#FCBA00", ink: "#0A0A0A", onAction: () => actions.toggleRule(r.id) },
+                        { label: "Delete", icon: <Trash2 size={18} />, color: "var(--danger-fill)", onAction: () => router.push(`/payments/${r.id}?delete=1`) },
                       ]}
                     >
                       <button onClick={() => router.push(`/payments/${r.id}`)} className={`flex w-full items-center gap-3 bg-surface p-3 text-left ${r.status === "paused" ? "opacity-60" : ""}`}>
@@ -157,7 +157,7 @@ export default function Payments() {
 
       <Sheet open={addOpen} onClose={() => setAddOpen(false)} title="New payment">
         <div className="space-y-2 pb-2">
-          <Row icon={<Sparkles size={20} className="text-p2" />} label="Tell the agent" sub="Type or speak in Urdu or English" chevron onClick={() => router.push("/agent")} />
+          <Row icon={<Sparkles size={20} className="text-accent" />} label="Tell the agent" sub="Type or speak in Urdu or English" chevron onClick={() => router.push("/agent")} />
           <Row icon={<PenLine size={20} />} label="Fill a form" sub="Pick each detail yourself" chevron onClick={() => router.push("/payments/new")} />
         </div>
       </Sheet>

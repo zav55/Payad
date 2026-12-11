@@ -24,7 +24,7 @@ export default function SystemScreens() {
         title="Recipient added"
         body="Locked for 24 hours for your safety."
         actions={
-          <Button block size="lg" className="!bg-white !bg-none !text-[#2a1f6b]" onClick={() => setSuccess(false)}>
+          <Button block size="lg" className="!bg-yellow !text-black" onClick={() => setSuccess(false)}>
             Done
           </Button>
         }

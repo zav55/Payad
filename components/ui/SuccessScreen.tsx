@@ -3,26 +3,47 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 
-/** Our own success illustration: a stack of soft shapes with a tick on top. */
+function Smile({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 8" className={`absolute h-2 ${className}`} aria-hidden>
+      <path d="M2 2 Q12 10 22 2" fill="none" stroke="#0A0A0A" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Our own success illustration: four flat characters in the inspiration 5 colours, with a tick. */
 function Illustration() {
   const reduce = useReducedMotion();
-  const pop = (d: number) => (reduce ? {} : { initial: { y: 40, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { type: "spring" as const, stiffness: 300, damping: 18, delay: d } });
+  const pop = (d: number) =>
+    reduce ? {} : { initial: { y: 48, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { type: "spring" as const, bounce: 0.3, duration: 0.7, delay: d } };
+  const eyes = "absolute top-5 h-1.5 w-1.5 rounded-full bg-black";
   return (
-    <div className="relative h-48 w-56">
-      <motion.div {...pop(0.05)} className="absolute bottom-0 left-2 h-20 w-24 rounded-[28px] bg-[#f9a8d4]" />
-      <motion.div {...pop(0.12)} className="absolute bottom-0 left-20 h-36 w-20 rounded-[24px] bg-[#f3f0ff]" />
-      <motion.div {...pop(0.2)} className="absolute bottom-0 right-2 h-16 w-16 rounded-full bg-[#fde047]">
-        <span className="absolute left-4 top-5 h-1.5 w-1.5 rounded-full bg-[#1f1300]" />
-        <span className="absolute right-4 top-5 h-1.5 w-1.5 rounded-full bg-[#1f1300]" />
-        <span className="absolute left-1/2 top-9 h-2 w-6 -translate-x-1/2 rounded-b-full border-b-2 border-[#1f1300]" />
+    <div className="relative h-48 w-60">
+      <motion.div {...pop(0.05)} className="absolute bottom-0 left-0 h-16 w-24 rounded-t-[40px] rounded-b-[14px] bg-pink">
+        <span className={`${eyes} left-6`} />
+        <span className={`${eyes} left-10`} />
+      </motion.div>
+      <motion.div {...pop(0.12)} className="absolute bottom-0 left-[72px] h-36 w-20 rounded-[10px] bg-white">
+        <span className={`${eyes} left-6`} />
+        <span className={`${eyes} left-11`} />
+        <Smile className="left-1/2 top-9 w-5 -translate-x-1/2" />
+      </motion.div>
+      <motion.div {...pop(0.18)} className="absolute bottom-0 left-[140px] h-44 w-10 rounded-t-full bg-black">
+        <span className="absolute left-2 top-6 h-1.5 w-1.5 rounded-full bg-white" />
+        <span className="absolute left-5 top-6 h-1.5 w-1.5 rounded-full bg-white" />
+      </motion.div>
+      <motion.div {...pop(0.24)} className="absolute bottom-0 right-0 h-16 w-16 rounded-t-full rounded-b-[12px] bg-yellow">
+        <span className={`${eyes} left-4`} />
+        <span className={`${eyes} right-4`} />
+        <Smile className="left-1/2 top-9 w-6 -translate-x-1/2" />
       </motion.div>
       <motion.div
         initial={reduce ? false : { scale: 0, rotate: -30 }}
         animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 380, damping: 14, delay: 0.35 }}
-        className="absolute left-[92px] top-0 grid h-14 w-14 place-items-center rounded-full bg-[#0b0814] text-p2 shadow-xl"
+        transition={{ type: "spring", bounce: 0.4, duration: 0.6, delay: 0.4 }}
+        className="absolute -top-2 left-[4px] grid h-12 w-12 place-items-center rounded-full bg-yellow text-black"
       >
-        <Check size={30} strokeWidth={3} />
+        <Check size={26} strokeWidth={3} />
       </motion.div>
     </div>
   );
@@ -31,17 +52,17 @@ function Illustration() {
 export function SuccessScreen({ title, body, actions }: { title: string; body?: string; actions: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-between overflow-hidden px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-24 text-white"
-      style={{ background: "linear-gradient(160deg, #7b5cf6 0%, #5b3fe0 55%, #2a1f6b 100%)" }}
+      initial={{ clipPath: "circle(0% at 50% 100%)" }}
+      animate={{ clipPath: "circle(150% at 50% 100%)" }}
+      transition={{ type: "spring", bounce: 0, duration: 0.7 }}
+      className="fixed inset-0 z-[70] flex flex-col items-center justify-between overflow-hidden bg-[#0C5AFC] px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-24 text-white"
       role="alertdialog"
       aria-label={title}
     >
       <div className="flex flex-col items-center text-center">
         <Illustration />
-        <h1 className="mt-8 text-[28px] font-bold">{title}</h1>
-        {body && <p className="mt-2 max-w-[300px] text-[15px] text-white/80">{body}</p>}
+        <h1 className="mt-8 text-[28px] font-semibold tracking-[-0.02em]">{title}</h1>
+        {body && <p className="mt-2 max-w-[300px] text-[16px] text-white">{body}</p>}
       </div>
       <div className="w-full max-w-[420px] space-y-2">{actions}</div>
     </motion.div>
