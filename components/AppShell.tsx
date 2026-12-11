@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useStore } from "@/lib/store";
 import { BottomNav } from "./nav/BottomNav";
+import { Sidebar } from "./nav/Sidebar";
 import { Banner } from "./ui/Banner";
 import { Button } from "./ui/Button";
 import { ReauthSheet } from "./ui/ReauthSheet";
@@ -61,11 +62,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!mounted) return <LoadingShell />;
 
   const inApp = path !== "/" && !path.startsWith("/sign-in") && !path.startsWith("/setup");
+  const nav = showsNav(path);
 
   return (
-    <>
+    <div className={nav ? "lg:pl-[264px]" : undefined}>
       {inApp && (state.mode === "paused" || !online) && (
-        <div className="sticky top-0 z-[45] mx-auto max-w-[480px] space-y-2 px-4 pt-[calc(8px+env(safe-area-inset-top))]">
+        <div className="sticky top-0 z-[45] mx-auto max-w-[480px] space-y-2 px-4 lg:max-w-[760px] lg:px-8 pt-[calc(8px+env(safe-area-inset-top))]">
           {state.mode === "paused" && (
             <Banner
               tone="danger"
@@ -87,9 +89,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
       {children}
-      {showsNav(path) && <BottomNav />}
+      {nav && <BottomNav />}
+      {nav && <Sidebar />}
       <Toaster />
       <ReauthSheet />
-    </>
+    </div>
   );
 }

@@ -34,6 +34,12 @@ Read this first, then `README.md` and `docs/`.
 - Motion tokens in `components/ui/motion.ts`; screens fade in through `app/template.tsx`; the menu backdrop is three merging black blobs (inspiration 3).
 - `tests/contrast.test.ts` checks every text colour pair at 4.5:1 in both themes. The dark-mode blue `#1877FC` is for text and icons only; filled buttons use `#0C5AFC` because white on `#1877FC` is 4.1:1.
 
+**Computers and laptops (12 Dec 2026):** at 1024px and wider the app shows a left sidebar instead of the floating pill, widens list screens to 760px and opens sheets as centred dialogs. Phones are unchanged. See "Layout on computers" in `docs/design.md`.
+
+**Supabase (12 Dec 2026):** project "payad.io" in Mumbai (`ap-south-1`), ref `gmxbwirubjsgghlsgvhh`, free plan. The first migration `supabase/migrations/20261211200000_init.sql` is applied: all tables from `docs/product.md` with `org_id` and RLS (members read, owners write, accountant view-only), audit rows written by triggers on every table, audit log add-only (update/delete blocked), IBANs encrypted with a Vault key (`set_iban` in, `beneficiary_iban()` out), task amounts copied from the saved rule, and a guard so a task over the review limit (never above Rs 100,000) cannot reach draft without a signed-in owner's review. `pg_cron` is on. `supabase/tests/rls_check.sql` is written but **not run yet**: run it next. The app still uses sample data. The old Tokyo project was deleted. `.env.example` still lists `IBAN_ENCRYPTION_KEY`; it is no longer needed (the key lives in Vault).
+
+**Mismatch to fix:** Settings offers raising the high-value limit to Rs 2 lakh and 5 lakh. The database refuses anything above Rs 100,000 (non-negotiable 4), so those options should go.
+
 **Simulated for now (replace in phase 4/5):**
 - Fingerprint/PIN sheet (`ReauthSheet`) always succeeds after a tap; phase 4 calls WebAuthn passkeys. Sign-in code, passkey, authenticator QR are UI only.
 - The Agent screen uses `lib/intake-preview.ts`, a small local parser that only matches saved recipients and accounts. It stands in for the Claude intake agent; the read-back card + Save flow is the real shape. Hold-to-talk mic is visual only.
@@ -55,7 +61,8 @@ Read this first, then `README.md` and `docs/`.
 
 ## Next steps
 
-1. **Phase 4: wire to Supabase.** Schema from `docs/product.md` with `org_id` + RLS on every table, migrations in `supabase/migrations`, passkey auth, then replace `lib/store.tsx` actions one table at a time (accounts and recipients first). Keep the add-only audit log.
+1. **Phase 4: wire to Supabase.** Schema is applied (see above). Next: run `supabase/tests/rls_check.sql`, then passkey auth, then replace `lib/store.tsx` actions one table at a time (accounts and recipients first).
+   Vercel: the connected Vercel account (team coffeekatee) shows no "payad" project yet; the user created one, possibly under another account.
    Then phase 5 agents in the order in `CLAUDE.md`.
 2. Start business registration/NTN and Meta business verification in parallel (slowest part).
 3. Confirm the client's exact bank list.

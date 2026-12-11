@@ -173,6 +173,13 @@ body {
   padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 
+/* Computers: the sidebar replaces the floating pill, so no room is kept for it. */
+@media (min-width: 1024px) {
+  .pb-nav {
+    padding-bottom: 64px;
+  }
+}
+
 @keyframes pulse-ring {
   0% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);

@@ -103,7 +103,7 @@ export default function Home() {
   return (
     <Screen>
       {/* Black panel at the top, as in inspiration 5: greeting, the bank cards, two pill actions. */}
-      <section className="-mx-4 rounded-b-[32px] bg-hero px-4 pb-5 text-on-hero pt-[calc(16px+env(safe-area-inset-top))]">
+      <section className="-mx-4 rounded-b-[32px] bg-hero px-4 pb-5 text-on-hero pt-[calc(16px+env(safe-area-inset-top))] lg:mx-0 lg:mt-6 lg:rounded-[32px] lg:px-6 lg:pt-6">
         <header className="flex items-center gap-3 pb-5">
           <div className="min-w-0 flex-1">
             <p className={`truncate text-[24px] font-semibold leading-tight tracking-[-0.02em] ${state.lang === "ur" ? "urdu" : ""}`}>

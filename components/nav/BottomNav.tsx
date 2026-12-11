@@ -17,7 +17,7 @@ const PILL = [
   { href: "/history", label: "History", Icon: History },
 ] as const;
 
-const MENU = [
+export const MENU = [
   ...PILL,
   { href: "/recipients", label: "Recipients", Icon: BookUser },
   { href: "/accounts", label: "Accounts", Icon: Landmark },
@@ -68,7 +68,7 @@ export function BottomNav() {
       {/* Blob reveal behind the open menu (inspiration 3): three black blobs grow from the nav and merge. */}
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-40" onClick={() => setOpen(false)} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+          <motion.div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
             {reduce ? (
               <motion.div className="absolute inset-0 bg-black/85" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
             ) : (
@@ -88,7 +88,7 @@ export function BottomNav() {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 mx-auto flex w-full max-w-[480px] items-end justify-center gap-3 px-4"
+        className="fixed inset-x-0 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 mx-auto flex lg:hidden w-full max-w-[480px] items-end justify-center gap-3 px-4"
       >
         <motion.div
           layout

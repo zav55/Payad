@@ -27,7 +27,7 @@ export function Row({ icon, label, sub, value, chevron, onClick, danger, classNa
       whileTap={onClick ? { scale: 0.985 } : undefined}
       className={cx(
         "flex min-h-[52px] w-full items-center gap-3 rounded-row bg-surface px-4 py-3 text-left transition-colors duration-150",
-        onClick && "active:bg-surface-2",
+        onClick && "active:bg-surface-2 hover:bg-surface-2",
         className,
       )}
     >
@@ -88,7 +88,7 @@ export function Group({ title, children, className }: { title?: string; children
   return (
     <section className={cx("space-y-2", className)}>
       {title && <h3 className="px-4 text-[13px] font-medium text-mute">{title}</h3>}
-      <div className="card overflow-hidden rounded-card [&>*+*]:border-t [&>*+*]:border-line [&>[data-row]]:!rounded-none [&>[data-row]]:!bg-transparent">
+      <div className="card overflow-hidden rounded-card [&>*+*]:border-t [&>*+*]:border-line [&>[data-row]]:!rounded-none [&>[data-row]]:!bg-transparent [&>button[data-row]:hover]:!bg-ink/[0.04]">
         {children}
       </div>
     </section>

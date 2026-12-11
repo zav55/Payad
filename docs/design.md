@@ -69,6 +69,12 @@ Heights: 36px inline, 44px default, 52px for the main bottom action. Pills, full
 - Touch targets at least 44px.
 - Bottom bar floats 12px above the home indicator; content scrolls under it.
 
+## Layout on computers
+
+- Phones and tablets (under 1024px): one column up to 480px, floating pill nav and agent button.
+- Computers and laptops (1024px and wider, Tailwind `lg`): a 264px sidebar on the left (`components/nav/Sidebar.tsx`) with the business switcher, the menu, the Agent button and the owner. Screens with nav widen to 760px. Sheets open as centred dialogs (`useDesktop`). Clickable rows get a hover tint.
+- Focused flows (draft, review, new and edit forms, agent) stay a centred 480px column with no sidebar.
+
 ## Motion
 
 - Springs with Apple's model, written as framer-motion `bounce` and `duration` (`components/ui/motion.ts`): `bounce: 0, duration: 0.4` for ordinary UI, no overshoot. A small bounce (0.12-0.3) only after a throw: sheets, the splash bubbles, the card fan.

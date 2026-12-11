@@ -19,7 +19,7 @@ export function ScreenHeader({
 }) {
   const router = useRouter();
   return (
-    <header className="sticky top-0 z-30 -mx-4 bg-bg/80 px-4 pb-2 pt-[calc(10px+env(safe-area-inset-top))] backdrop-blur-xl">
+    <header className="sticky top-0 z-30 -mx-4 bg-bg/80 px-4 pb-2 pt-[calc(10px+env(safe-area-inset-top))] backdrop-blur-xl lg:-mx-8 lg:px-8 lg:pt-6">
       <div className="flex h-11 items-center gap-2">
         {back && (
           <button
@@ -59,7 +59,7 @@ export function SearchField({ value, onChange, placeholder = "Search", className
 }
 
 export function Screen({ children, className, nav = true }: { children: React.ReactNode; className?: string; nav?: boolean }) {
-  return <main className={cx("mx-auto min-h-dvh w-full max-w-[480px] px-4", nav ? "pb-nav" : "pb-10", className)}>{children}</main>;
+  return <main className={cx("mx-auto min-h-dvh w-full max-w-[480px] px-4", nav ? "pb-nav lg:max-w-[760px] lg:px-8" : "pb-10", className)}>{children}</main>;
 }
 
 export function Field({ label, children, hint, error }: { label: string; children: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode }) {

@@ -5,7 +5,8 @@ import { X } from "lucide-react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "./cx";
-import { exit, sheetSpring } from "./motion";
+import { exit, sheetSpring, spring } from "./motion";
+import { useDesktop } from "./useDesktop";
 
 interface SheetProps {
   open: boolean;
@@ -17,9 +18,14 @@ interface SheetProps {
   className?: string;
 }
 
-/** Bottom sheet: 28px top radius. Closes with a swipe down, the close button or a tap on the backdrop. */
+/**
+ * Bottom sheet: 28px top radius. Closes with a swipe down, the close button or a tap on the backdrop.
+ * On computers it opens as a centred dialog instead.
+ */
 export function Sheet({ open, onClose, title, children, footer, full, className }: SheetProps) {
   const reduce = useReducedMotion();
+  const desktop = useDesktop();
+  const pop = desktop && !reduce;
 
   useEffect(() => {
     if (!open) return;
@@ -38,7 +44,7 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center">
+        <div className="fixed inset-0 z-[60] flex items-end justify-center lg:items-center lg:p-6">
           <motion.div
             className="absolute inset-0 bg-[var(--scrim)]"
             initial={{ opacity: 0 }}
@@ -52,14 +58,21 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
             aria-label={typeof title === "string" ? title : undefined}
             className={cx(
               "relative flex w-full max-w-[480px] flex-col rounded-t-sheet bg-bg shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.25)]",
-              full ? "h-[94dvh]" : "max-h-[92dvh]",
+              "lg:max-w-[520px] lg:rounded-sheet lg:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.35)]",
+              full ? "h-[94dvh] lg:h-[86dvh]" : "max-h-[92dvh] lg:max-h-[86dvh]",
               className,
             )}
-            initial={reduce ? { opacity: 0 } : { y: "100%" }}
-            animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0, transition: exit } : { y: "100%", transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }}
-            transition={reduce ? { duration: 0.2 } : sheetSpring}
-            drag={reduce ? false : "y"}
+            initial={reduce ? { opacity: 0 } : pop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
+            animate={reduce ? { opacity: 1 } : pop ? { opacity: 1, scale: 1 } : { y: 0 }}
+            exit={
+              reduce
+                ? { opacity: 0, transition: exit }
+                : pop
+                  ? { opacity: 0, scale: 0.97, transition: exit }
+                  : { y: "100%", transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }
+            }
+            transition={reduce ? { duration: 0.2 } : pop ? spring : sheetSpring}
+            drag={reduce || desktop ? false : "y"}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.6 }}
             dragListener
@@ -67,7 +80,7 @@ export function Sheet({ open, onClose, title, children, footer, full, className 
               if (info.offset.y > 120 || info.velocity.y > 600) onClose();
             }}
           >
-            <div className="flex justify-center pt-2">
+            <div className="flex justify-center pt-2 lg:invisible">
               <span className="h-[5px] w-9 rounded-full bg-mute/40" />
             </div>
             <div className="relative flex items-center justify-center px-5 pb-2 pt-3">

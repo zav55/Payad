@@ -17,7 +17,7 @@ export const MODES: { value: AgentMode; label: string; sub: string; color: strin
 ];
 
 /** Business switcher + agent mode (inspiration 6). Opened by long-pressing the avatar. */
-export function Switcher({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Switcher({ open, onClose, align = "right" }: { open: boolean; onClose: () => void; align?: "left" | "right" }) {
   const { state, actions, requestReauth } = useStore();
   const router = useRouter();
 
@@ -43,8 +43,11 @@ export function Switcher({ open, onClose }: { open: boolean; onClose: () => void
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: -20 }}
             transition={spring}
-            style={{ transformOrigin: "top right" }}
-            className="glass absolute right-4 top-[calc(64px+env(safe-area-inset-top))] w-[300px] rounded-[28px] p-2 shadow-2xl"
+            style={{ transformOrigin: align === "left" ? "top left" : "top right" }}
+            className={cx(
+              "glass absolute w-[300px] rounded-[28px] p-2 shadow-2xl",
+              align === "left" ? "left-3 top-[140px]" : "right-4 top-[calc(64px+env(safe-area-inset-top))]",
+            )}
           >
             <p className="px-3 pb-1 pt-2 text-[13px] font-medium text-mute">Businesses</p>
             {state.businesses.map((b) => (
