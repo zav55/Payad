@@ -262,11 +262,18 @@ function useStoreValue() {
     },
     saveRule(rule: Rule, isNew: boolean) {
       haptic();
-      setState((s) => ({
-        ...s,
-        rules: isNew ? [rule, ...s.rules] : s.rules.map((r) => (r.id === rule.id ? rule : r)),
-        audit: log(s, isNew ? "create" : "edit", `${isNew ? "Saved" : "Edited"} payment: ${s.recipients.find((x) => x.id === rule.recipientId)?.name}, ${rs(rule.amount)}`),
-      }));
+      setState((s) => {
+        // A ready draft whose amount, recipient or account changed goes back to review if it is now over the limit.
+        const old = s.rules.find((r) => r.id === rule.id);
+        const changed = !isNew && !!old && (old.amount !== rule.amount || old.recipientId !== rule.recipientId || old.accountId !== rule.accountId);
+        const reReview = changed && needsReview(rule.amount, s.settings.threshold);
+        return {
+          ...s,
+          rules: isNew ? [rule, ...s.rules] : s.rules.map((r) => (r.id === rule.id ? rule : r)),
+          tasks: reReview ? s.tasks.map((t) => (t.ruleId === rule.id && t.status === "draft_ready" ? { ...t, status: "review" } : t)) : s.tasks,
+          audit: log(s, isNew ? "create" : "edit", `${isNew ? "Saved" : "Edited"} payment: ${s.recipients.find((x) => x.id === rule.recipientId)?.name}, ${rs(rule.amount)}`),
+        };
+      });
     },
     toggleRule(ruleId: string) {
       setState((s) => {
