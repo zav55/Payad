@@ -1,6 +1,6 @@
 "use client";
 
-import { AlarmClock, Camera, Pencil, Smartphone } from "lucide-react";
+import { AlarmClock, Camera, Lock, Pencil, Smartphone } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AmountText } from "@/components/ui/AmountText";
@@ -11,6 +11,8 @@ import { Screen, ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SuccessScreen } from "@/components/ui/SuccessScreen";
 import { rs } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { unlockHoursLeft } from "@/lib/rules";
+import { NOW } from "@/lib/sample-data";
 import { useStore } from "@/lib/store";
 import { FromCard, sendSteps, ToCard } from "@/components/payment/DraftParts";
 
@@ -75,6 +77,8 @@ export default function Draft() {
     );
 
   const closed = tk.status === "done" || tk.status === "skipped";
+  // New recipients are locked for 24 hours before any payment to them.
+  const lockLeft = rec ? unlockHoursLeft(rec.createdAt, NOW) : 0;
 
   return (
     <Screen nav={false} className="pb-36">
@@ -129,6 +133,10 @@ export default function Draft() {
       <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-line bg-bg/85 px-4 backdrop-blur-xl pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
         {closed ? (
           <p className="py-3 text-center text-[15px] text-mute">This payment is already {tk.status === "done" ? "marked as sent" : "skipped"}.</p>
+        ) : lockLeft > 0 ? (
+          <p className="rounded-full bg-warn/10 py-3 text-center text-[14px] text-warn">
+            <Lock size={14} className="mr-1 inline" /> New recipient. Unlocks in {lockLeft}h.
+          </p>
         ) : (
           <div className="flex items-center gap-3">
             <Button
