@@ -1,8 +1,9 @@
 import type { Account, HistoryItem, Recipient } from "./types";
 import { SOURCE_LABEL, bankById } from "./sample-data";
 
-function cell(v: string | number): string {
-  const s = String(v);
+/** One CSV cell. Text that starts like a formula is prefixed with ' so Excel shows it as text. */
+export function cell(v: string | number | undefined): string {
+  const s = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v ?? "");
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
