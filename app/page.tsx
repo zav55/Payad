@@ -122,7 +122,7 @@ export default function Splash() {
                 <p className="mt-1 text-[17px] text-mute" lang={ur ? "ur" : undefined}>
                   {ur ? "آپ کے payments، یاد رکھے گا۔" : "Aap ke payments, yaad rakhe ga."}
                 </p>
-                <p className="mt-1 text-[13px] text-mute">{ur ? "Your payments, remembered." : "آپ کے payments، یاد رکھے گا۔"}</p>
+                <p className="mt-1 text-[13px] text-mute" lang={ur ? undefined : "ur"}>{ur ? "Your payments, remembered." : "آپ کے payments، یاد رکھے گا۔"}</p>
               </motion.div>
             ) : (
               <motion.p key="hint" className="text-[15px] text-mute" initial={{ opacity: 0 }} animate={reduce ? { opacity: 1 } : { opacity: [0.45, 1, 0.45] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }} lang={ur ? "ur" : undefined}>
