@@ -15,7 +15,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Sheet, SheetBar } from "@/components/ui/Sheet";
 import { Toggle } from "@/components/ui/Toggle";
 import { newId } from "@/lib/id";
-import { fmtDay, fmtTime, rs } from "@/lib/format";
+import { fmtDay, fmtTime, rs, rsShort } from "@/lib/format";
 import { pickAccount } from "@/lib/pick";
 import { needsReview, unlockHoursLeft } from "@/lib/rules";
 import { describeSchedule } from "@/lib/schedule";
@@ -264,7 +264,7 @@ export function PaymentForm({ existing }: { existing?: Rule }) {
           )}
           <div className="flex min-h-[170px] flex-1 flex-col items-center justify-center">
             {Number(amountStr) ? <AmountText amount={Number(amountStr)} lang={state.lang} size="xl" both={state.lang === "ur"} /> : <p className="text-[52px] font-bold text-mute/40 num">Rs 0</p>}
-            {needsReview(Number(amountStr), state.settings.threshold) && <Chip tone="warn" className="mt-3">Over Rs 1 lakh: in-app review each time</Chip>}
+            {needsReview(Number(amountStr), state.settings.threshold) && <Chip tone="warn" className="mt-3">Over {rsShort(state.settings.threshold)}: in-app review each time</Chip>}
           </div>
           <div className="mb-3 flex justify-center gap-2">
             {[10000, 50000, 100000, 200000].map((n) => (
