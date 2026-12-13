@@ -38,7 +38,6 @@ export default function RecipientDetail() {
   const month = hist.filter((h) => h.at.startsWith(TODAY.slice(0, 7))).reduce((s, h) => s + h.amount, 0);
   const year = hist.filter((h) => h.at.startsWith(TODAY.slice(0, 4))).reduce((s, h) => s + h.amount, 0);
   const rules = state.rules.filter((x) => x.recipientId === r.id);
-  const activeRules = rules.filter((x) => x.status === "active");
   const lock = unlockHoursLeft(r.createdAt, NOW);
 
   return (
@@ -130,11 +129,11 @@ export default function RecipientDetail() {
         <p className="mt-3 text-center text-[12px] text-mute">Changing the account or consumer number locks this recipient for 24 hours again.</p>
       </Sheet>
 
-      <Sheet open={del} onClose={() => setDel(false)} title={activeRules.length ? "Can't delete yet" : `Delete ${r.name}?`}>
-        {activeRules.length ? (
+      <Sheet open={del} onClose={() => setDel(false)} title={rules.length ? "Can't delete yet" : `Delete ${r.name}?`}>
+        {rules.length ? (
           <div className="space-y-2 pb-2">
-            <p className="text-center text-[15px] text-mute">These saved payments still go to {r.name}. Pause or delete them first.</p>
-            {activeRules.map((x) => (
+            <p className="text-center text-[15px] text-mute">These saved payments still go to {r.name}, paused ones too. Delete them first.</p>
+            {rules.map((x) => (
               <Row key={x.id} label={rs(x.amount)} sub={describeSchedule(x.schedule)} chevron onClick={() => router.push(`/payments/${x.id}`)} />
             ))}
           </div>

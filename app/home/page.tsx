@@ -12,7 +12,7 @@ import { CardCarousel } from "@/components/ui/AccountCard";
 import { Button } from "@/components/ui/Button";
 import { AccountChip } from "@/components/ui/Chip";
 import { Screen } from "@/components/ui/ScreenHeader";
-import { fmtDay, fmtLong, islamicDate, ordinal, parseDate, rs } from "@/lib/format";
+import { fmtDay, fmtLong, islamicDate, ordinal, parseDate, rs, rsShort } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { NOW, OWNER, TODAY } from "@/lib/sample-data";
 import { paidInMonth, upcoming } from "@/lib/selectors";
@@ -68,7 +68,8 @@ export default function Home() {
 
   const dueToday = state.tasks.filter((x) => x.dueDate === TODAY && ["draft_ready", "review", "waiting"].includes(x.status));
   const dueTotal = dueToday.reduce((s, x) => s + (rule(x.ruleId)?.amount ?? 0), 0);
-  const review = state.tasks.find((x) => x.status === "review");
+  const reviews = state.tasks.filter((x) => x.status === "review");
+  const review = reviews[0];
   const missed = state.tasks.find((x) => x.status === "missed");
   const up = upcoming(state.rules, TODAY, 7);
   const nextUp = up[0];
@@ -81,8 +82,8 @@ export default function Home() {
       id: "review",
       tone: "danger" as const,
       icon: <Lock size={16} />,
-      text: "1 draft over Rs 1 lakh needs your review",
-      onOpen: () => router.push(`/review/${review.id}`),
+      text: `${reviews.length} draft${reviews.length > 1 ? "s" : ""} over ${rsShort(state.settings.threshold)} need${reviews.length > 1 ? "" : "s"} your review`,
+      onOpen: () => router.push(reviews.length > 1 ? "/inbox?tab=review" : `/review/${review.id}`),
     },
     missed && !state.dismissedAlerts.includes("missed") && {
       id: "missed",

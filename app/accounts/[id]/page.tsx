@@ -39,6 +39,11 @@ export default function AccountDetail() {
     );
 
   const bank = bankById(a.bankId);
+  // Open the setup guide on its "Bank email alerts" step, not on step 1.
+  const alertSetup = () => {
+    localStorage.setItem("payad.setupStep", "4");
+    router.push("/setup");
+  };
   const rules = state.rules.filter((r) => r.accountId === a.id);
   const month = TODAY.slice(0, 7);
   const alertValue =
@@ -72,9 +77,9 @@ export default function AccountDetail() {
       </Group>
 
       <Group title="Bank alerts" className="mt-6">
-        <Row icon={<BellRing size={18} />} label="Email alerts" sub={alertValue} chevron={a.alerts === "not_set"} onClick={a.alerts === "not_set" ? () => router.push("/setup") : undefined} />
+        <Row icon={<BellRing size={18} />} label="Email alerts" sub={alertValue} chevron={a.alerts === "not_set"} onClick={a.alerts === "not_set" ? alertSetup : undefined} />
         {a.alerts === "not_set" && (
-          <Button block variant="secondary" onClick={() => router.push("/setup")}>
+          <Button block variant="secondary" onClick={alertSetup}>
             Set up
           </Button>
         )}

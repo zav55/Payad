@@ -20,7 +20,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Sheet } from "@/components/ui/Sheet";
 import { Toggle } from "@/components/ui/Toggle";
 import { cx } from "@/components/ui/cx";
-import { downloadText, historyCsv } from "@/lib/csv";
+import { cell, downloadText, historyCsv } from "@/lib/csv";
 import { addDays, fmtDate, fmtTime, rs } from "@/lib/format";
 import { describeSchedule } from "@/lib/schedule";
 import { FORWARD_ADDRESS, OWNER, PAYAD_CALLS, PAYAD_WHATSAPP, TODAY } from "@/lib/sample-data";
@@ -271,7 +271,7 @@ export default function Settings() {
           chevron
           onClick={() => {
             downloadText("payad-history.csv", historyCsv(state.history, recipient, account));
-            const rules = ["Recipient,Amount (PKR),Schedule,From account,Reminder,Status", ...state.rules.map((r) => [recipient(r.recipientId)?.name, r.amount, describeSchedule(r.schedule), `****${account(r.accountId)?.last4}`, r.reminderTime, r.status].join(","))].join("\n");
+            const rules = ["Recipient,Amount (PKR),Schedule,From account,Reminder,Status", ...state.rules.map((r) => [recipient(r.recipientId)?.name, r.amount, describeSchedule(r.schedule), `****${account(r.accountId)?.last4}`, r.reminderTime, r.status].map(cell).join(","))].join("\n");
             setTimeout(() => downloadText("payad-payments.csv", rules), 300);
             actions.logEvent("create", "Exported all data");
             toast("2 CSV files downloaded", "ok");

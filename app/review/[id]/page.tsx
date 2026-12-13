@@ -11,6 +11,7 @@ import { cx } from "@/components/ui/cx";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Screen, ScreenHeader } from "@/components/ui/ScreenHeader";
 import { ago, daysBetween, fmtDate, rs } from "@/lib/format";
+import { unlockHoursLeft } from "@/lib/rules";
 import { NOW } from "@/lib/sample-data";
 import { useStore } from "@/lib/store";
 
@@ -51,8 +52,8 @@ export default function Review() {
     );
 
   const ageDays = daysBetween(rec.createdAt, NOW);
-  const hoursOld = (new Date(NOW).getTime() - new Date(rec.createdAt).getTime()) / 3_600_000;
-  const locked = hoursOld < 24;
+  const lockLeft = unlockHoursLeft(rec.createdAt, NOW);
+  const locked = lockLeft > 0;
   const isNew = ageDays < 7;
   const all = ticks.amount && ticks.recipient && ticks.account;
 
@@ -99,7 +100,7 @@ export default function Review() {
       <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] space-y-1 border-t border-line bg-bg/85 px-4 backdrop-blur-xl pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
         {locked ? (
           <p className="rounded-full bg-warn/10 py-3 text-center text-[14px] text-warn">
-            <Lock size={14} className="mr-1 inline" /> New recipient. Unlocks in {Math.ceil(24 - hoursOld)}h.
+            <Lock size={14} className="mr-1 inline" /> New recipient. Unlocks in {lockLeft}h.
           </p>
         ) : (
           <Button block size="lg" disabled={!all} onClick={confirm} icon={<Fingerprint size={20} />}>

@@ -10,7 +10,7 @@ import { AccountChip, Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Screen, ScreenHeader } from "@/components/ui/ScreenHeader";
 import { Segmented } from "@/components/ui/Segmented";
-import { fmtDay, fmtTime, rs } from "@/lib/format";
+import { fmtDay, fmtTime, rs, rsShort } from "@/lib/format";
 import { TODAY } from "@/lib/sample-data";
 import { useStore } from "@/lib/store";
 import type { Task } from "@/lib/types";
@@ -27,7 +27,7 @@ const TABS: { value: Tab; label: string; status: Task["status"] }[] = [
 
 const EMPTY: Record<Tab, { title: string; body: string }> = {
   send: { title: "Nothing to send", body: "When you say Yes to a reminder, the draft shows up here." },
-  review: { title: "Nothing to review", body: "Payments over Rs 1 lakh wait here for your fingerprint." },
+  review: { title: "Nothing to review", body: "Payments over your review limit wait here for your fingerprint." },
   waiting: { title: "No one waiting on you", body: "Reminders you haven't answered yet show up here." },
   missed: { title: "Nothing missed", body: "Good. Payments you didn't answer after 2 calls would show here." },
   done: { title: "Nothing done yet today", body: "Payments you've sent today show up here, with their match status." },
@@ -88,12 +88,12 @@ export default function Inbox() {
                   )}
                   {tab === "review" && (
                     <>
-                      <Lock size={14} /> Over Rs 1 lakh. Review with your fingerprint first.
+                      <Lock size={14} /> Over {rsShort(state.settings.threshold)}. Review with your fingerprint first.
                     </>
                   )}
                   {tab === "waiting" && (
                     <>
-                      <MessageCircle size={14} /> WhatsApp sent {fmtTime(task.whatsappAt ?? "10:00")}
+                      <MessageCircle size={14} /> {task.whatsappAt ? `WhatsApp sent ${fmtTime(task.whatsappAt)}` : `Reminder on ${fmtDay(task.dueDate)}`}
                       {task.callAt && (
                         <>
                           <span>·</span>

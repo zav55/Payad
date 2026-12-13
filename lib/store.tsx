@@ -6,7 +6,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as S from "./sample-data";
 import type { Account, AgentMode, AuditEntry, Business, HistoryItem, Lang, Recipient, Rule, Task } from "./types";
-import { rs } from "./format";
+import { addDays, rs } from "./format";
 import { needsReview } from "./rules";
 
 export interface Settings {
@@ -257,16 +257,23 @@ function useStoreValue() {
       });
     },
     reschedule(taskId: string) {
-      setState((s) => ({ ...s, tasks: s.tasks.map((x) => (x.id === taskId ? { ...x, status: "waiting", whatsappAt: undefined, callAt: undefined } : x)), audit: log(s, "edit", "Rescheduled a missed payment to tomorrow") }));
+      setState((s) => ({ ...s, tasks: s.tasks.map((x) => (x.id === taskId ? { ...x, status: "waiting", dueDate: addDays(S.TODAY, 1), whatsappAt: undefined, callAt: undefined, calls: undefined } : x)), audit: log(s, "edit", "Rescheduled a missed payment to tomorrow") }));
       toast("Moved to tomorrow");
     },
     saveRule(rule: Rule, isNew: boolean) {
       haptic();
-      setState((s) => ({
-        ...s,
-        rules: isNew ? [rule, ...s.rules] : s.rules.map((r) => (r.id === rule.id ? rule : r)),
-        audit: log(s, isNew ? "create" : "edit", `${isNew ? "Saved" : "Edited"} payment: ${s.recipients.find((x) => x.id === rule.recipientId)?.name}, ${rs(rule.amount)}`),
-      }));
+      setState((s) => {
+        // A ready draft whose amount, recipient or account changed goes back to review if it is now over the limit.
+        const old = s.rules.find((r) => r.id === rule.id);
+        const changed = !isNew && !!old && (old.amount !== rule.amount || old.recipientId !== rule.recipientId || old.accountId !== rule.accountId);
+        const reReview = changed && needsReview(rule.amount, s.settings.threshold);
+        return {
+          ...s,
+          rules: isNew ? [rule, ...s.rules] : s.rules.map((r) => (r.id === rule.id ? rule : r)),
+          tasks: reReview ? s.tasks.map((t) => (t.ruleId === rule.id && t.status === "draft_ready" ? { ...t, status: "review" } : t)) : s.tasks,
+          audit: log(s, isNew ? "create" : "edit", `${isNew ? "Saved" : "Edited"} payment: ${s.recipients.find((x) => x.id === rule.recipientId)?.name}, ${rs(rule.amount)}`),
+        };
+      });
     },
     toggleRule(ruleId: string) {
       setState((s) => {
