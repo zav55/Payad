@@ -151,7 +151,7 @@ export default function Agent() {
       <div className="flex-1 space-y-3 overflow-y-auto pb-4 pt-2">
         {empty && (
           <div className="flex flex-col items-center pt-14 text-center">
-            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-20 w-20 place-items-center rounded-full bg-accent-fill text-on-accent shadow-[0_20px_60px_-15px_rgba(123,92,246,0.8)]">
+            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-20 w-20 place-items-center rounded-full bg-accent-fill text-on-accent shadow-[0_20px_60px_-15px_rgba(12,90,252,0.6)]">
               <Sparkles size={34} />
             </motion.div>
             <h1 className="mt-5 text-[22px] font-bold">{historyMode ? "Ask about your payments" : "Tell me a payment"}</h1>
