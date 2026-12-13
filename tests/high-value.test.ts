@@ -14,5 +14,6 @@ describe("new recipient lock", () => {
   it("counts down 24 hours", () => {
     expect(unlockHoursLeft("2026-12-11T00:12:00", "2026-12-11T10:12:00")).toBe(14);
     expect(unlockHoursLeft("2026-12-08T00:00:00", "2026-12-11T10:12:00")).toBe(0);
+    expect(unlockHoursLeft("2026-12-13T09:00:00", "2026-12-11T10:12:00")).toBe(24);
   });
 });
