@@ -35,7 +35,7 @@ export function RecipientForm({ onSave, initial, saveLabel = "Save recipient" }:
 
   const valid =
     name.trim() &&
-    ((kind === "bank" && bankId && check.ok && title.trim()) || (kind === "bill" && consumer.trim().length >= 5) || (kind === "card" && Number(chargeDay) >= 1 && Number(chargeDay) <= 31));
+    ((kind === "bank" && bankId && check.ok && !mismatch && title.trim()) || (kind === "bill" && consumer.trim().length >= 5) || (kind === "card" && Number(chargeDay) >= 1 && Number(chargeDay) <= 31));
 
   const save = () => {
     if (!valid) return;
@@ -109,7 +109,7 @@ export function RecipientForm({ onSave, initial, saveLabel = "Save recipient" }:
           </Field>
           {mismatch && (
             <p className="flex items-center gap-2 rounded-2xl bg-warn/10 px-4 py-3 text-[13px] text-warn">
-              <AlertCircle size={16} /> This IBAN belongs to {codeBank?.name}, but you picked {bankById(bankId)?.name}. Check which is right.
+              <AlertCircle size={16} /> This IBAN belongs to {codeBank?.name}, but you picked {bankById(bankId)?.name}. Pick the right bank to save.
             </p>
           )}
           <Field label="Account title (as their bank shows it)">
