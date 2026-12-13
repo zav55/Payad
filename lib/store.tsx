@@ -6,7 +6,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as S from "./sample-data";
 import type { Account, AgentMode, AuditEntry, Business, HistoryItem, Lang, Recipient, Rule, Task } from "./types";
-import { rs } from "./format";
+import { addDays, rs } from "./format";
 import { needsReview } from "./rules";
 
 export interface Settings {
@@ -257,7 +257,7 @@ function useStoreValue() {
       });
     },
     reschedule(taskId: string) {
-      setState((s) => ({ ...s, tasks: s.tasks.map((x) => (x.id === taskId ? { ...x, status: "waiting", whatsappAt: undefined, callAt: undefined } : x)), audit: log(s, "edit", "Rescheduled a missed payment to tomorrow") }));
+      setState((s) => ({ ...s, tasks: s.tasks.map((x) => (x.id === taskId ? { ...x, status: "waiting", dueDate: addDays(S.TODAY, 1), whatsappAt: undefined, callAt: undefined, calls: undefined } : x)), audit: log(s, "edit", "Rescheduled a missed payment to tomorrow") }));
       toast("Moved to tomorrow");
     },
     saveRule(rule: Rule, isNew: boolean) {

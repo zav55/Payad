@@ -93,7 +93,7 @@ export default function Inbox() {
                   )}
                   {tab === "waiting" && (
                     <>
-                      <MessageCircle size={14} /> WhatsApp sent {fmtTime(task.whatsappAt ?? "10:00")}
+                      <MessageCircle size={14} /> {task.whatsappAt ? `WhatsApp sent ${fmtTime(task.whatsappAt)}` : `Reminder on ${fmtDay(task.dueDate)}`}
                       {task.callAt && (
                         <>
                           <span>·</span>
